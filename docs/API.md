@@ -367,7 +367,7 @@ One stable front door for apps and the AI UI. Every route needs `x-ki-token`; wi
 | `/v1/audio/*`, `/v1/videos/*`, `/v1/media`, `/v1/projects` | IQ-AI |
 | `GET,POST /v1/files` (`?name=`), `GET,DELETE /v1/files/<id>` | KI file store: raw body up to 20 MB, up to 500 files; bytes in `~/.ki/files/`, list in `~/.ki/ki.db` |
 | `GET /v1/data`, `GET /v1/data/<collection>`, `GET,PUT,DELETE /v1/data/<collection>/<id>` | KI JSON store: a document is a JSON object up to 64 KB, up to 1000 per collection, saved in `~/.ki/ki.db` |
-| `GET /v1/database`, `GET /v1/database/health`, `GET,POST /v1/database/<collection>`, `GET,PUT,DELETE /v1/database/<collection>/<id>` | KI database collections (users, projects, plugins, integrations, developer_accounts, api_usage), saved in `~/.ki/ki.db` |
+| `GET /v1/database`, `GET /v1/database/health`, `GET,POST /v1/database/<collection>`, `GET,PUT,DELETE /v1/database/<collection>/<id>` | KI database collections, master token only (users, projects, plugins, integrations, developer_accounts, api_usage), saved in `~/.ki/ki.db` |
 
 - Module routes are forwarded by the gateway, so its allowlist (default deny), loopback rule and server-side credentials apply. A method the gateway does not allow answers 403.
 - Names: collection `a-z 0-9 -` (max 32), document id `A-Za-z0-9 _ . -` (max 64, starts with a letter or digit). Downloads are always `attachment` with `nosniff`.

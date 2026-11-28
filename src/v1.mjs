@@ -411,7 +411,7 @@ export function handleV1(req, res, send, { tokenSet, gateway }) {
     if (sub === p || sub.startsWith(p + "/")) { req.url = target + sub.slice(p.length) + query; return gateway(req, res, send, { tokenSet }); }
   }
 
-  const adminRoute = sub === "/keys" || sub.startsWith("/keys/") || sub === "/usage" || sub === "/system";
+  const adminRoute = sub === "/keys" || sub.startsWith("/keys/") || sub === "/usage" || sub === "/system" || sub === "/database" || sub.startsWith("/database/");
   if (adminRoute && req.kiKey) { send(res, 403, { error: "master token required" }); return true; }
   const own = sub === "/keys" || sub.startsWith("/keys/") ? () => keysRoute(req, res, send, sub)
     : sub === "/usage" ? async () => (req.method === "GET" ? usage(res, send, query) : send(res, 405, { error: "method not allowed" }))
