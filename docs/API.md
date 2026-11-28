@@ -388,7 +388,7 @@ curl -H "x-ki-token: $T" --data-binary @photo.jpg "http://127.0.0.1:5001/v1/file
 | `GET /v1/usage?days=7` | totals from the access log: status classes, top routes, per key, per day (1-30 days) |
 | `GET /v1/system[?services=1]` | version, uptime, storage counts, key counts; `services=1` also probes every service |
 
-A developer key goes in header `x-ki-key`. It works only on `/v1/<scope>` routes of its scopes (`chat` `search` `translate` `math` `media` `files` `data`), never on `/api`, `/gw`, `/v1/keys`, `/v1/usage` or `/v1/system` (403). Wrong, missing or revoked key: 401. More than `KI_KEY_RATE_PER_MIN` (default 120) requests in a minute: 429. Only a SHA-256 hash is stored, in `~/.ki/ki.db` (mode 600). Keys with `data` or `files` see every collection and file. See `docs/ARCHITECTURE.md` for the plan and what is not built yet.
+A developer key goes in header `x-ki-key`. It works only on `/v1/<scope>` routes of its scopes (`chat` `search` `translate` `math` `media` `files` `data`), never on `/api`, `/gw`, `/v1/keys`, `/v1/usage` or `/v1/system` (403). Wrong, missing or revoked key: 401. More than `KI_KEY_RATE_PER_MIN` (default 120) requests in a minute: 429. Only a SHA-256 hash is stored, in `~/.ki/ki.db` (mode 600). Each developer key has its own private `/v1/data` collections and `/v1/files`: another key cannot read, list or delete them (404), and a key cannot pass `?ns=`. The master token sees all files and its own shared `/v1/data`; it opens one key's data with `?ns=<key id>`. Revoking a key keeps its data. See `docs/ARCHITECTURE.md` for the plan and what is not built yet.
 
 ## KI storage (one place for all data)
 

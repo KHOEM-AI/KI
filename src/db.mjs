@@ -12,7 +12,7 @@ try { sqlite = await import("node:sqlite"); } catch { /* old Node: JSON engine *
 const home = () => process.env.HOME ?? ".";
 export const root = () => `${home()}/.ki`;
 const dbPath = () => process.env.KI_DB_FILE ?? `${root()}/ki.db`;
-const LEGACY = /^\.ki-(colors|scans|notifications|keys|files|data-[a-z0-9-]+)\.json$/;
+const LEGACY = /^\.ki-(colors|scans|notifications|keys|files|data-[a-z0-9-]+|kdata-[a-z0-9-]+)\.json$/;
 
 let db = null, openedPath = null, failedPath = null;
 

@@ -161,15 +161,29 @@ async function files(req, res, send, sub, query) {
 }
 
 // ---------- /v1/data ----------
-async function data(req, res, send, sub) {
+// Every developer key has its own private data (stores "kdata-<key id>-<collection>"). The master token uses the
+// shared "data-<collection>" and may open one key's data with ?ns=<key id>. A key can never choose a namespace.
+function dataSpace(req, query) {
+  const asked = new URLSearchParams(query).get("ns");
+  if (req.kiKey) {
+    if (asked !== null) throw Object.assign(new Error("a developer key cannot choose a namespace"), { status: 403 });
+    return `kdata-${req.kiKey.id}-`;
+  }
+  if (asked === null) return "data-";
+  if (!/^[a-f0-9]{8}$/.test(asked)) throw Object.assign(new Error("ns must be a key id (8 hex characters)"), { status: 400 });
+  return `kdata-${asked}-`;
+}
+
+async function data(req, res, send, sub, query) {
+  const space = dataSpace(req, query);
   if (sub === "/data") {
     if (req.method !== "GET") return send(res, 405, { error: "method not allowed" });
-    const names = listNames("data-").map((n) => n.slice(5)).filter((c) => COLLECTION.test(c));
+    const names = listNames(space).map((n) => n.slice(space.length)).filter((c) => COLLECTION.test(c));
     return send(res, 200, { collections: names.sort() });
   }
   const [, , c, id, extra] = sub.split("/");
   if (extra !== undefined || !COLLECTION.test(c ?? "")) return send(res, 400, { error: "bad collection name" });
-  const st = makeStore("data-" + c);
+  const st = makeStore(space + c);
   const load = () => { const o = st.load({}); return new Map(Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {})); };
   const save = (m) => st.save(Object.fromEntries(m));
   if (id === undefined) {
@@ -382,7 +396,7 @@ async function system(res, send, query) {
     storage: {
       engine: engine(), location: location(), bytes: sizeBytes(),
       files: Object.keys(filesMeta.load({})).length,
-      collections: listNames("data-").length,
+      collections: listNames("data-").length + listNames("kdata-").length,
     },
   };
   if (new URLSearchParams(query).get("services") === "1") {
@@ -418,7 +432,7 @@ export function handleV1(req, res, send, { tokenSet, gateway }) {
     : sub === "/system" ? async () => (req.method === "GET" ? system(res, send, query) : send(res, 405, { error: "method not allowed" }))
     : sub === "/database" || sub.startsWith("/database/") ? () => databaseRoute(req, res, send, sub)
     : sub === "/files" || sub.startsWith("/files/") ? () => files(req, res, send, sub, query)
-    : sub === "/data" || sub.startsWith("/data/") ? () => data(req, res, send, sub)
+    : sub === "/data" || sub.startsWith("/data/") ? () => data(req, res, send, sub, query)
     : null;
   if (!own) { send(res, 404, { error: "unknown /v1 route" }); return true; }
   own().catch((e) => {
