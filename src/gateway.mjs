@@ -10,7 +10,7 @@ const MB = 1024 * 1024;
 const LOOPBACK = new Set(["127.0.0.1", "localhost"]);
 
 // URL alias -> id in data/apis.json. "/x/*" matches any path under /x/.
-const SERVICES = {
+export const SERVICES = {
   cidc: {
     api: "cidc-api", prefix: "/api/cidc", maxBody: MB, timeoutMs: 15_000,
     allow: [["GET", "/*"], ["POST", "/search"], ["POST", "/retrieve"]],

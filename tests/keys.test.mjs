@@ -109,6 +109,7 @@ test("per-key rate limit answers 429", async () => {
 });
 
 test("usage statistics group routes and count per key; no secrets", async () => {
+  assert.equal((await master("GET", "/v1/database/users")).status, 200);
   await wait(400);
   const r = await master("GET", "/v1/usage?days=1");
   assert.equal(r.status, 200);
@@ -118,6 +119,7 @@ test("usage statistics group routes and count per key; no secrets", async () => 
   assert.ok(u.total > 5);
   assert.ok(u.status["2xx"] > 0 && u.status["4xx"] > 0);
   assert.ok(u.routes.some((x) => x.route === "PUT /v1/data/:collection/:id"));
+  assert.ok(u.routes.some((x) => x.route === "GET /v1/database/:collection"));
   const mine = u.keys.find((x) => x.id === dev.record.id);
   assert.equal(mine.name, "app1");
   assert.ok(mine.count >= 3);

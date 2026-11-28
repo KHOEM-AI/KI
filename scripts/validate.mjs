@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { SERVICES } from '../src/gateway.mjs';
 let bad = 0;
 const err = m => { console.log('ERROR', m); bad++; };
 const files = fs.readdirSync('data').filter(f => f.endsWith('.json')).sort();
@@ -40,6 +41,11 @@ if (dt) {
   }
   for (const d of data['devices.json']?.devices ?? []) if (d.type && !tids.has(d.type)) err('device ' + d.id + ': unknown type ' + d.type);
 }
+// Registry <-> gateway <-> endpoints <-> .env.example must agree.
+for (const id of Object.keys(data['endpoints.json']?.services ?? {})) if (!apiIds.has(id)) err('endpoints.json: unknown service ' + id);
+for (const [alias, s] of Object.entries(SERVICES)) if (!apiIds.has(s.api)) err('gateway alias ' + alias + ': unknown api ' + s.api);
+const envKeys = new Set(fs.readFileSync('.env.example', 'utf8').split('\n').map(l => l.split('=')[0].trim()).filter(Boolean));
+for (const a of data['apis.json']?.apis ?? []) if (a.env_key && !envKeys.has(a.env_key)) err('api ' + a.id + ': env_key ' + a.env_key + ' missing from .env.example');
 const idx = data['index.json']?.files ?? [];
 for (const f of files) if (f !== 'index.json' && !idx.includes(f)) err('not listed in index.json: ' + f);
 for (const f of idx) if (!files.includes(f)) err('index.json lists missing file: ' + f);

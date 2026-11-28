@@ -332,6 +332,8 @@ const routeName = (p) => {
   if (/^\/v1\/files\/[a-f0-9]{24}$/.test(p)) return "/v1/files/:id";
   if (/^\/v1\/data\/[^/]+\/[^/]+$/.test(p)) return "/v1/data/:collection/:id";
   if (/^\/v1\/data\/[^/]+$/.test(p)) return "/v1/data/:collection";
+  if (/^\/v1\/database\/[^/]+\/[^/]+$/.test(p)) return "/v1/database/:collection/:id";
+  if (/^\/v1\/database\/[^/]+$/.test(p) && p !== "/v1/database/health") return "/v1/database/:collection";
   if (/^\/v1\/keys\/[^/]+$/.test(p)) return "/v1/keys/:id";
   const g = /^\/gw\/([a-z0-9-]+)\//.exec(p);
   return g ? `/gw/${g[1]}/*` : p;

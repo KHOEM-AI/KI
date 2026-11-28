@@ -64,7 +64,7 @@
 
 ## ៥. លំដាប់ការងារបន្ទាប់
 
-1. ជួសជុល KSV API (`DATABASE_URL`) រួចបន្ថែម `ksv` អានតែប៉ុណ្ណោះ (health/version) ក្នុង gateway។
+1. ✅ `ksv` អានតែប៉ុណ្ណោះ (`GET /gw/ksv/api`, `GET /v1/ksv`) មានក្នុង gateway រួចហើយ។ នៅសល់៖ ជួសជុល KSV API (`DATABASE_URL`) មុនបើក route បន្ថែម។
 2. បំបែក `/v1/data` និង `/v1/files` តាម key (namespace ក្នុងមួយ key)។ ឥឡូវ database តែមួយរួចហើយ ការងារនេះងាយជាងមុន។
 3. គណនីអ្នកប្រើ + role (រចនា → តេស្ត → push)។
 4. Plugin manifest + alias ដំបូង (ឧ. CAI ឬ MI-K-VISION-3D បើមាន API)។

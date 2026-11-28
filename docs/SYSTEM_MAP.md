@@ -48,10 +48,10 @@ KI ស្តាប់តែ `127.0.0.1`។ **គ្រប់ route លើកល�
 | POST | `/api/scan` | ស្កេនដោយ AI vision — មិនទាន់កំណត់ (ឆ្លើយ 501) |
 | GET | `/api/registry`, `/api/registry/<ឈ្មោះ>` | ឯកសារក្នុង `data/` (អានតែប៉ុណ្ណោះ) |
 | GET, POST | `/api/notify`, `/api/notifications`, `/api/status` | ការជូនដំណឹង និងស្ថានភាពសេវា |
-| * | `/v1/...` | ច្រកមានកំណែ (chat, search, translate, math, audio, videos, media, projects, files, data, keys, usage, system) |
+| * | `/v1/...` | ច្រកមានកំណែ (chat, search, translate, math, ksv, audio, videos, media, projects, files, data, database, keys, usage, system) |
 | * | `/gw/<សេវា>/...` | gateway ទៅសេវាផ្សេង (ai, cidc, lang, ei-t, iqai, ksv) ដែលអនុញ្ញាតតែ route ក្នុងបញ្ជី |
 
-ព័ត៌មានលម្អិត៖ `docs/API.md` និង `docs/ARCHITECTURE.md`។ កូដ៖ `KI/src/` (Node ធម្មតា គ្មាន dependency)។ ទិន្នន័យទុកក្នុង `~/.ki-*.json` (មិនឡើង GitHub)។
+ព័ត៌មានលម្អិត៖ `docs/API.md` និង `docs/ARCHITECTURE.md`។ កូដ៖ `KI/src/` (Node ធម្មតា គ្មាន dependency)។ ទិន្នន័យទុកក្នុង `~/.ki/ki.db` (SQLite មួយឯកសារ, មិនឡើង GitHub)។
 
 ## ទំព័រ Color and Light
 
