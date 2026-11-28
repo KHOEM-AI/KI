@@ -221,7 +221,7 @@
       "auth": "none",
       "env_key": "",
       "enabled": true,
-      "note": "port from KSV/ai.sh; the /ki proxy on this port is blocked on purpose",
+      "note": "port from KSV/ai.sh. Its Vite /ki proxy (vite.config.mjs) adds the KI token and allows only GET healthz, registry, registry/device-types, scans, colors and POST scans, colors; anything else is 403 (ai check on 2026-11-28: /ki/api/scans 200, /ki/api/registry/apis 403). /iqai is also proxied with its own route allowlist. Not in this registry: /api/creative (:8788) and /api/image-to-3d (:8787), both proxied directly by that config and not checked.",
       "status_seen": 200,
       "checked": "2026-11-24",
       "verified": "2026-11-24",
