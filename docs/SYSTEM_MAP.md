@@ -16,7 +16,10 @@
 | **KEI** | **ក្នុង repo ឥឡូវ**៖ Khmer Editor & Input (ក្តារចុចខ្មែរ + editor, React Native/Expo)។ **តួនាទីគ្រោង**៖ ការពារប្រព័ន្ធ (ការពារពិតឥឡូវនៅក្នុង KI៖ token, scope, default-deny) | គ្មានច្រក |
 | **EI-T** | គណិតវិទ្យាត្រឹមត្រូវ | `3100` |
 | **CAI** | ស្គេនរូបថតរាប់ចំនួន និងទីតាំង | scan `5180` · share `5181` |
+| **VTH vault** | Vault វិញ្ញាបនបត្រ (UI ក្នុងស្រុក `/VTH/` តាម `/ki-api` ទៅ KI) | `5177` |
+| **EI-T web** | ម៉ាស៊ីនគិតលេខ (ឯកសារ static ជាមួយ EI-T API) | `5178` |
 | **MI-K-VISION-3D** | ស្ទូឌីយោ 3D | `5176` |
+| **MI-K creative** | ម៉ាស៊ីនបង្កើតរូប/3D របស់ MI-K (រត់ដោយដៃ `npm run creative:server` មិនមែនដោយ `ai`) | `8788` |
 | **Central-Intelligence-Data-Core (CIDC)** | ទិន្នន័យកូដ/ភាសាកណ្តាល · ប្រព័ន្ធការពារឯកសារ | API `8800` · UI `5190` |
 | **phone torch / bridge** | សេវាទូរស័ព្ទ (មើលក្នុង `ai status`) | torch `9300` · bridge `9301` |
 
