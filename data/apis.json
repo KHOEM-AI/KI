@@ -221,7 +221,7 @@
       "auth": "none",
       "env_key": "",
       "enabled": true,
-      "note": "port from KSV/ai.sh. Its Vite /ki proxy (vite.config.mjs) adds the KI token and allows only GET healthz, registry, registry/device-types, scans, colors and POST scans, colors; anything else is 403 (ai check on 2026-11-28: /ki/api/scans 200, /ki/api/registry/apis 403). /iqai is also proxied with its own route allowlist. Not in this registry: /api/creative (:8788) and /api/image-to-3d (:8787), both proxied directly by that config and not checked.",
+      "note": "port from KSV/ai.sh. Its Vite /ki proxy (vite.config.mjs) adds the KI token and allows only GET healthz, registry, registry/device-types, scans, colors and POST scans, colors; anything else is 403 (ai check on 2026-11-28: /ki/api/scans 200, /ki/api/registry/apis 403). /iqai is also proxied with its own route allowlist. Also proxied directly: /api/creative to mik-creative (:8788, see that entry) and /api/image-to-3d to :8787 (the AI backend; that route was not found in the public AI repo and was not checked).",
       "status_seen": 200,
       "checked": "2026-11-24",
       "verified": "2026-11-24",
@@ -260,6 +260,61 @@
       "verified": "2026-11-24",
       "verified_routes": [
         "/api/cidc/health"
+      ]
+    },
+    {
+      "id": "vth-vault",
+      "name": "VTH vault (local dev UI)",
+      "type": "ui",
+      "base_url": "http://127.0.0.1:5177",
+      "health": "",
+      "auth": "none",
+      "env_key": "",
+      "enabled": true,
+      "repo": "KHOEM-AI/VTH",
+      "note": "started by ai (KSV/ai.sh) from ~/VTH/khoem-now with Vite, UI at /VTH/; its /ki-api proxy reaches KI :5001 with the token added on the server; binds 127.0.0.1 unless VTH_HOST is set",
+      "status_seen": 200,
+      "checked": "2026-11-30",
+      "verified": "2026-11-30",
+      "verified_routes": [
+        "/VTH/",
+        "/ki-api/v1/files"
+      ]
+    },
+    {
+      "id": "ei-t-web",
+      "name": "EI-T web calculator",
+      "type": "ui",
+      "base_url": "http://127.0.0.1:5178",
+      "health": "",
+      "auth": "none",
+      "env_key": "",
+      "enabled": true,
+      "repo": "KHOEM-AI/EI-T",
+      "note": "static files from ~/EI-T/web served by python -m http.server on 127.0.0.1 (started by ai); separate from the EI-T API on :3100",
+      "status_seen": 200,
+      "checked": "2026-11-30",
+      "verified": "2026-11-30",
+      "verified_routes": [
+        "/index.html"
+      ]
+    },
+    {
+      "id": "mik-creative",
+      "name": "MI-K creative server",
+      "type": "api",
+      "base_url": "http://127.0.0.1:8788",
+      "health": "/health",
+      "auth": "none",
+      "env_key": "",
+      "enabled": false,
+      "repo": "KHOEM-AI/MI-K-VISION-3D",
+      "note": "server/creative.mjs, started by hand (npm run creative:server in ~/MI-K-VISION-3D), not by ai, so disabled here to avoid false alarms. POST /api/creative/2d and /glb call Hugging Face with HF_TOKEN or I23D_URL; /world is local. Read from source on 2026-11-28: it listens without a host (all interfaces), has CORS * and no auth; reach it only through the MI-K Vite proxy",
+      "status_seen": 200,
+      "checked": "2026-11-28",
+      "verified": "2026-11-28",
+      "verified_routes": [
+        "/health"
       ]
     }
   ]

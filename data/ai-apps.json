@@ -42,6 +42,27 @@
       "api_id": "ki-api",
       "url": "https://khoem-ai.github.io/VTH/",
       "enabled": true
+    },
+    {
+      "id": "vth-vault",
+      "name": "VTH vault (local)",
+      "api_id": "ki-api",
+      "url": "http://127.0.0.1:5177/VTH/",
+      "enabled": true
+    },
+    {
+      "id": "ei-t-web",
+      "name": "EI-T web calculator",
+      "api_id": "ei-t",
+      "url": "http://127.0.0.1:5178/index.html",
+      "enabled": true
+    },
+    {
+      "id": "iqai-ui",
+      "name": "IQ-AI sound page",
+      "api_id": "iqai-media",
+      "url": "http://127.0.0.1:8799/ui",
+      "enabled": true
     }
   ]
 }

@@ -156,6 +156,18 @@
         "/v1/usage",
         "/v1/system"
       ]
+    },
+    "mik-creative": {
+      "source": "server/creative.mjs read on 2026-11-28; only GET /health tested",
+      "public": [
+        "/health"
+      ],
+      "groups": [
+        "POST /api/creative/2d",
+        "POST /api/creative/glb",
+        "POST /api/creative/world",
+        "GET /creative-out/:file"
+      ]
     }
   }
 }
