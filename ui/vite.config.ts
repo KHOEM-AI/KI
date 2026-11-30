@@ -38,5 +38,5 @@ for (const [k, port] of Object.entries(OTHERS)) {
 
 export default defineConfig({
   plugins: [react()],
-  server: { host: "0.0.0.0", port: 5179, strictPort: true, proxy }
+  server: { host: "127.0.0.1", port: 5179, strictPort: true, proxy }
 });

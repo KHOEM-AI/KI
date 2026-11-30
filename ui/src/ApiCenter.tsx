@@ -10,7 +10,7 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
-const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"] }; // other CAI routes need a login session
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
 const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
