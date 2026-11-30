@@ -253,7 +253,8 @@
         "/api/cidc/version",
         "/api/cidc/statistics",
         "/api/cidc/search",
-        "/api/cidc/retrieve"
+        "/api/cidc/retrieve",
+        "/api/cidc/template-sources"
       ],
       "status_seen": 200,
       "checked": "2026-11-24",
