@@ -45,7 +45,7 @@
 - /api/colorlight/data ឆ្លើយ 404 (route ចុះបញ្ជី តែគ្មានទិន្នន័យ)។
 - ការសាកផ្ទាល់ដោយគ្មាន token បាន 401/403 ច្រើន (81 ក្នុង 90 GET) ព្រោះគ្មាន token មិនមែន route ខូច។
 - ការ revert (ពាក្យបញ្ជាលុបគម្រោង) ត្រូវបានចម្លងខុស (មាន `rm*`)។
-  ស្ថានភាពពិតមិនបានបញ្ជាក់។ ឆែកដោយ: git -C <repo> log --oneline -8
+  ស្ថានភាពពិត: revert មិនបានរត់ ការងារទាំងអស់នៅដដែល (មើលផ្នែក 8)។
 
 ## 5. ច្បាប់ធ្វើការ
 
@@ -61,3 +61,16 @@
 1. token សម្រាប់ CIDC/IQ-AI/KSV ក្នុង proxy (ត្រូវដឹងឈ្មោះ header)។
 2. route ពី VTH និង KHOEM_AI (មើល localization/src/api/server.ts)។
 3. ឱ្យ KI UI អាន palette ពី /api/colors (បើបងចង់)។
+
+## 7. ឯកសារណាភ្ជាប់ KI API (:5001) (បញ្ជាក់ 2026-11-30)
+
+- AI UI: ai-project/AI/vite.config.ts (proxy /ki), src/components/KiRegistry.tsx, src/ai/kei.mjs (KEI health target)
+- MI-K 3D: MI-K-VISION-3D/vite.config.mjs (proxy /ki + token)
+- VTH: VTH/khoem-now/vite.config.ts (proxy /ki-api), src/App.tsx (ប្រើ /v1/files: list, upload, download, delete)
+- KSV launcher: KSV/ai.sh (start_ki, check ជាមួយ token, ឆែក /v1 និង /gw)
+- KI UI: KI/ui/vite.config.ts (proxy /api និង /v1 + token)
+- មិនហៅ KI ផ្ទាល់: EI-T, IQ-AI, KHOEM_AI, CIDC។ KI ហៅពួកវាតាម /gw ដោយប្រើ CIDC_TOKEN, IQAI_TOKEN, KSV_GATEWAY_TOKEN ក្នុង ~/KI/.env
+
+## 8. ស្ថានភាព revert
+
+ការ revert មិនបានរត់។ KI/ui នៅមាន និង Build ជោគជ័យ។
