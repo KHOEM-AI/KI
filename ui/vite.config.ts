@@ -20,7 +20,7 @@ const headers = token ? { "x-ki-token": token } : {};
 
 // /p/<name>/... -> http://127.0.0.1:<port>/...
 const OTHERS: Record<string, number> = {
-  ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000
+  ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181
 };
 
 const proxy: Record<string, any> = {

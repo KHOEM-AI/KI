@@ -2250,6 +2250,13 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "gateway/devices/router.js"
     }
   ],
+  "CAI": [
+    {
+      "method": "ANY",
+      "path": "/s",
+      "file": "share-server.mjs"
+    }
+  ],
   "MI-K": [
     {
       "method": "ANY",

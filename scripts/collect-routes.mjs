@@ -6,7 +6,7 @@ const HOME = os.homedir();
 const SOURCES = [
   ["KI", "KI/src"], ["AI", "ai-project/AI"], ["IQ-AI", "IQ-AI"],
   ["KHOEM_AI", "KHOEM_AI"], ["EI-T", "EI-T"], ["CIDC", "CIDC"],
-  ["KSV", "KSV"], ["MI-K", "MI-K-VISION-3D"], ["VTH", "VTH"]
+  ["KSV", "KSV"], ["CAI", "CAI"], ["MI-K", "MI-K-VISION-3D"], ["VTH", "VTH"]
 ];
 const SKIP = new Set(["node_modules", "dist", "build", ".git", "coverage", "ui", "public",
   "locales", "khmer", "tests", "test", "__tests__", "generated", "_nested"]);
