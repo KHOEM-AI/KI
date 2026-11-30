@@ -63,6 +63,13 @@
       "api_id": "iqai-media",
       "url": "http://127.0.0.1:8799/ui",
       "enabled": true
+    },
+    {
+      "id": "kei-editor",
+      "name": "KEI (Khmer Editor & Input)",
+      "api_id": "ki-api",
+      "url": "http://127.0.0.1:8081",
+      "enabled": false
     }
   ]
 }
