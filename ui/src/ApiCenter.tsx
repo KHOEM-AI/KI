@@ -12,7 +12,7 @@ const METHOD_COLOR: Record<string, string> = {
 
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
 const canCheck = (r: Row) =>
-  r.method === "GET" && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path);
+  (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path);
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c >= 400 ? "#f59e0b" : "#22c55e";
 

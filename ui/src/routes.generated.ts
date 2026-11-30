@@ -9,72 +9,47 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
-      "path": "/data",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/data/",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/database",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/database/",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/database/health",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/files",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/files/",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/gw/",
+      "path": "/gw",
       "file": "gateway.mjs"
     },
     {
       "method": "ANY",
-      "path": "/keys",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/keys/",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/system",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/usage",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
       "path": "/v1",
-      "file": "keys.mjs"
+      "file": "v1.mjs"
     },
     {
       "method": "ANY",
-      "path": "/v1/",
+      "path": "/v1/data",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/database",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/database/health",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/files",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/keys",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/system",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/usage",
       "file": "v1.mjs"
     }
   ],
@@ -738,7 +713,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
   "IQ-AI": [
     {
       "method": "ANY",
-      "path": "/api/v1/",
+      "path": "/api/v1",
       "file": "src/server/server.mjs"
     },
     {
@@ -850,17 +825,12 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "ANY",
       "path": "/ui",
       "file": "src/server/server.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/ui/",
-      "file": "src/server/server.mjs"
     }
   ],
   "KHOEM_AI": [
     {
       "method": "ANY",
-      "path": "//",
+      "path": "",
       "file": "KHOEM_AI/localization/src/api/server.ts"
     }
   ],
@@ -879,7 +849,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
   "CIDC": [
     {
       "method": "ANY",
-      "path": "/api/cidc/",
+      "path": "/api/cidc",
       "file": "src/ui.js"
     },
     {
@@ -979,6 +949,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
     }
   ],
   "KSV": [
+    {
+      "method": "ANY",
+      "path": "",
+      "file": "scripts/i18n-parse.mjs"
+    },
     {
       "method": "GET",
       "path": "/:commandId",
@@ -1083,11 +1058,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "DELETE",
       "path": "/:protocolId",
       "file": "khoem-now/src/modules/communication/protocol/routes/protocol.routes.ts"
-    },
-    {
-      "method": "ANY",
-      "path": "//",
-      "file": "scripts/i18n-parse.mjs"
     },
     {
       "method": "POST",
@@ -1701,7 +1671,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "POST",
-      "path": "/api/safety/rules/:ruleId/",
+      "path": "/api/safety/rules/:ruleId",
       "file": "khoem-now/src/server.ts"
     },
     {
@@ -2131,7 +2101,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
-      "path": "/auth/",
+      "path": "/auth",
       "file": "khoem-now/src/lib/api.ts"
     },
     {
@@ -2191,7 +2161,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
-      "path": "/local/",
+      "path": "/local",
       "file": "gateway/server.js"
     },
     {
@@ -2298,7 +2268,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
-      "path": "/creative-out/",
+      "path": "/creative-out",
       "file": "server/creative.mjs"
     },
     {

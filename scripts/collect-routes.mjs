@@ -48,7 +48,9 @@ for (const [name, rel0] of SOURCES) {
         if (!ok(p)) continue;
         let method = mi ? m[mi].toUpperCase() : "ANY";
         if (method === "ALL") method = "ANY";
-        seen.set(method + " " + p, { method, path: p, file: rel });
+        let p2 = p.length > 1 ? p.replace(/\/+$/, "") : p;
+        if (name === "KI" && rel === "v1.mjs" && !p2.startsWith("/v1")) p2 = "/v1" + p2;
+        seen.set(method + " " + p2, { method, path: p2, file: rel });
       }
     }
   }

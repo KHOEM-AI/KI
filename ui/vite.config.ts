@@ -25,7 +25,8 @@ const OTHERS: Record<string, number> = {
 
 const proxy: Record<string, any> = {
   "/api": { target: KI, changeOrigin: true, headers },
-  "/v1": { target: KI, changeOrigin: true, headers }
+  "/v1": { target: KI, changeOrigin: true, headers },
+  "/gw": { target: KI, changeOrigin: true, headers }
 };
 for (const [k, port] of Object.entries(OTHERS)) {
   proxy[`/p/${k}`] = {
