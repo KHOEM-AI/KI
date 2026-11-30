@@ -2252,8 +2252,173 @@ export const ROUTES: Record<string, RouteItem[]> = {
   ],
   "CAI": [
     {
+      "method": "POST",
+      "path": "/auth/google",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/blocks",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/cai-scan.html",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/config",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/device",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/device/key",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/device/remove",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/device/report",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/devices",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/history",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/history/clear",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/history/settings",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/history/settings",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/link",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/link/remove",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/link/stop",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/links",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/loc",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/loc/batch",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "file": "share-server.mjs"
+    },
+    {
       "method": "ANY",
       "path": "/s",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/scan",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/scan/clear",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/scan/remove",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/scans",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/share",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/share/respond",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/share/stop",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/share/stop-all",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/shares",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "GET",
+      "path": "/stats",
+      "file": "share-server.mjs"
+    },
+    {
+      "method": "POST",
+      "path": "/unblock",
       "file": "share-server.mjs"
     }
   ],

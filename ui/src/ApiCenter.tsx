@@ -10,9 +10,11 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
 const canCheck = (r: Row) =>
-  (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path);
+  (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
+  (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c >= 400 ? "#f59e0b" : "#22c55e";
 

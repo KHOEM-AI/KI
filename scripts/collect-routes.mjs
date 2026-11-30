@@ -16,6 +16,7 @@ const PATTERNS = [
   [/\b(?:app|router|api|server|fastify|r|route|routes)\.(get|post|put|delete|patch|all)\(\s*(['"`])(\/[^'"`\s]*)\2/g, 1, 3],
   [/\b[A-Za-z_.]*(?:path|Path|pathname|sub|url|route|p)\s*={2,3}\s*(['"`])(\/[^'"`\s]*)\1/g, null, 2],
   [/\.startsWith\(\s*(['"`])(\/[^'"`\s]+)\1/g, null, 2],
+  [/\broute\s*={2,3}\s*(['"`])(GET|POST|PUT|PATCH|DELETE)\s+(\/[^'"`\s]*)\1/g, 2, 3],
   [/\bcase\s+(['"`])(\/[^'"`\s]*)\1/g, null, 2],
   [/\bpath\s*:\s*(['"`])(\/[^'"`\s]*)\1/g, null, 2]
 ];
