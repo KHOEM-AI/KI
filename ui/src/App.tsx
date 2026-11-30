@@ -67,10 +67,10 @@ export default function App() {
         </div>
 
         <div className="nav-label">WORKSPACE</div>
-        <div className="nav-item selected"><Activity /> Overview</div>
-        <div className="nav-item"><Server /> API Center</div>
-        <div className="nav-item"><Database /> Data Registry</div>
-        <div className="nav-item"><Cpu /> System Monitor</div>
+        <a className="nav-item selected" href="#/"><Activity /> Overview</a>
+        <a className="nav-item" href="#/api-center"><Server /> API Center</a>
+        <a className="nav-item" href="#/registry"><Database /> Data Registry</a>
+        <a className="nav-item" href="#/monitor"><Cpu /> System Monitor</a>
 
         <div className="sidebar-bottom">
           <div className="nav-item"><Settings /> Settings</div>

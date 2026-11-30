@@ -464,3 +464,12 @@ footer {
 .apic-m { font: 700 11px monospace; min-width: 48px; }
 .apic-p { font: 13px monospace; flex: 1; word-break: break-all; }
 .apic-t { font-size: 11px; color: #64748b; }
+
+/* API Center extras */
+a.nav-item { text-decoration: none; color: inherit; }
+.apic-btn { background: #0f1b2e; color: #38bdf8; border: 1px solid #38bdf8; border-radius: 10px; padding: 10px 14px; font-size: 14px; flex: 1 1 100%; }
+.apic-btn:disabled { opacity: .5; }
+.apic-s { font: 700 11px monospace; white-space: nowrap; }
+.apic-go { background: transparent; border: 1px solid #1e3a5f; color: #38bdf8; border-radius: 8px; padding: 2px 8px; }
+.apic-pre { background: #0f1b2e; border: 1px solid #172a45; border-radius: 10px; padding: 12px; font: 12px monospace; overflow: auto; max-height: 70vh; }
+.apic-list li { flex-wrap: wrap; }

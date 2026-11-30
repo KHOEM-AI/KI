@@ -4,11 +4,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
   "KI": [
     {
       "method": "ANY",
-      "path": "/",
-      "file": "v1.mjs"
-    },
-    {
-      "method": "ANY",
       "path": "/api/healthz",
       "file": "server.mjs"
     },
@@ -19,7 +14,17 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
+      "path": "/data/",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
       "path": "/database",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/database/",
       "file": "v1.mjs"
     },
     {
@@ -34,7 +39,22 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
+      "path": "/files/",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/gw/",
+      "file": "gateway.mjs"
+    },
+    {
+      "method": "ANY",
       "path": "/keys",
+      "file": "v1.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/keys/",
       "file": "v1.mjs"
     },
     {
@@ -51,6 +71,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "ANY",
       "path": "/v1",
       "file": "keys.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/v1/",
+      "file": "v1.mjs"
     }
   ],
   "AI": [
@@ -58,21 +83,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "GET",
       "path": "/api",
       "file": "server.mjs"
-    },
-    {
-      "method": "GET",
-      "path": "/api/a",
-      "file": "src/ai/__tests__/routeList.test.mjs"
-    },
-    {
-      "method": "POST",
-      "path": "/api/a",
-      "file": "src/ai/__tests__/routeList.test.mjs"
-    },
-    {
-      "method": "ANY",
-      "path": "/api/agent/run",
-      "file": "src/ai/__tests__/agentApi.test.mjs"
     },
     {
       "method": "POST",
@@ -133,11 +143,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "GET",
       "path": "/api/audit",
       "file": "src/ai/api.mjs"
-    },
-    {
-      "method": "GET",
-      "path": "/api/b/:id",
-      "file": "src/ai/__tests__/routeList.test.mjs"
     },
     {
       "method": "GET",
@@ -700,11 +705,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "src/ai/api.mjs"
     },
     {
-      "method": "ANY",
-      "path": "/api/tools/:id/execute",
-      "file": "src/ai/__tests__/toolsExecuteApi.test.mjs"
-    },
-    {
       "method": "POST",
       "path": "/api/tools/:id/execute",
       "file": "src/ai/api.mjs"
@@ -733,21 +733,137 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "GET",
       "path": "/api/verify/last",
       "file": "src/ai/api.mjs"
-    },
-    {
-      "method": "GET",
-      "path": "/other",
-      "file": "src/ai/__tests__/routeList.test.mjs"
     }
   ],
   "IQ-AI": [
     {
       "method": "ANY",
+      "path": "/api/v1/",
+      "file": "src/server/server.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio",
+      "file": "src/server/audioHandler.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/edit",
+      "file": "src/server/routes/audioVoice.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/generate",
+      "file": "src/server/routes/audio.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/health",
+      "file": "src/server/routes/audio.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/process",
+      "file": "src/server/routes/audio.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/sfx",
+      "file": "src/server/routes/audioVoice.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/tts",
+      "file": "src/server/routes/audioVoice.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/voice",
+      "file": "src/server/routes/audioVoice.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/audio/voices",
+      "file": "src/server/routes/audioVoice.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/health",
+      "file": "src/server/server.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/jobs",
+      "file": "src/server/routes/jobs.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/media",
+      "file": "src/server/routes/media.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/sounds",
+      "file": "src/server/routes/sounds.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/sounds/categories",
+      "file": "src/server/routes/sounds.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/sounds/upload",
+      "file": "src/server/routes/sounds.routes.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/videos/audio",
+      "file": "src/server/routes/videoEdit.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/videos/edit",
+      "file": "src/server/routes/videoEdit.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/videos/effects",
+      "file": "src/server/routes/videoGenerate.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/videos/photo",
+      "file": "src/server/routes/videoGenerate.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/videos/text",
+      "file": "src/server/routes/videoGenerate.mjs"
+    },
+    {
+      "method": "ANY",
       "path": "/jobs",
       "file": "scripts/clips-to-video.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/ui",
+      "file": "src/server/server.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/ui/",
+      "file": "src/server/server.mjs"
     }
   ],
-  "KHOEM_AI": [],
+  "KHOEM_AI": [
+    {
+      "method": "ANY",
+      "path": "//",
+      "file": "KHOEM_AI/localization/src/api/server.ts"
+    }
+  ],
   "EI-T": [
     {
       "method": "ANY",
@@ -763,7 +879,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
   "CIDC": [
     {
       "method": "ANY",
-      "path": "/",
+      "path": "/api/cidc/",
       "file": "src/ui.js"
     },
     {
@@ -824,12 +940,12 @@ export const ROUTES: Record<string, RouteItem[]> = {
     {
       "method": "GET",
       "path": "/api/hello",
-      "file": "templates-src/api-node-express/src/server.js"
+      "file": "templates-src/api-python-fastapi/main.py"
     },
     {
       "method": "GET",
       "path": "/health",
-      "file": "templates-src/api-node-fastify/server.js"
+      "file": "templates-src/web-python-flask/app.py"
     },
     {
       "method": "ANY",
@@ -855,24 +971,14 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "DELETE",
       "path": "/notes/:id",
       "file": "templates-src/api-node-fastify/server.js"
-    }
-  ],
-  "KSV": [
-    {
-      "method": "ANY",
-      "path": "/",
-      "file": "gateway/server.js"
-    },
-    {
-      "method": "GET",
-      "path": "/",
-      "file": "khoem-now/src/modules/discovery/routes/discovery.routes.ts"
     },
     {
       "method": "POST",
-      "path": "/",
-      "file": "khoem-now/src/modules/organization/routes/organization.routes.ts"
-    },
+      "path": "/query",
+      "file": "templates-src/ai-rag-service/main.py"
+    }
+  ],
+  "KSV": [
     {
       "method": "GET",
       "path": "/:commandId",
@@ -979,6 +1085,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "khoem-now/src/modules/communication/protocol/routes/protocol.routes.ts"
     },
     {
+      "method": "ANY",
+      "path": "//",
+      "file": "scripts/i18n-parse.mjs"
+    },
+    {
       "method": "POST",
       "path": "/announce",
       "file": "khoem-now/src/modules/discovery/routes/discovery.routes.ts"
@@ -986,6 +1097,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
     {
       "method": "GET",
       "path": "/api",
+      "file": "gateway/server.js"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/:name",
       "file": "gateway/server.js"
     },
     {
@@ -1126,11 +1242,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
     {
       "method": "DELETE",
       "path": "/api/automation/rules/:id",
-      "file": "khoem-now/src/server.ts"
-    },
-    {
-      "method": "POST",
-      "path": "/api/automation/rules/:id/${verb}",
       "file": "khoem-now/src/server.ts"
     },
     {
@@ -1332,6 +1443,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "GET",
       "path": "/api/international/languages",
       "file": "khoem-now/src/server.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/local/:name/*path",
+      "file": "gateway/server.js"
     },
     {
       "method": "GET",
@@ -1669,6 +1785,81 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "khoem-now/archive/backup-20260920/server.ts"
     },
     {
+      "method": "ANY",
+      "path": "/api/v1/billing/invoices",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/invoices/:id/download",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/payment-methods",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/payment-methods/:id",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/plans",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/subscriptions",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/subscriptions/:id",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/billing/usage",
+      "file": "khoem-now/API/billing-subscription.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/export/jobs",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/export/jobs/:id",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/files/:id",
+      "file": "khoem-now/API/file-storage.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/files/:id/share",
+      "file": "khoem-now/API/file-storage.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/files/storage/quota",
+      "file": "khoem-now/API/file-storage.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/files/upload/complete",
+      "file": "khoem-now/API/file-storage.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/files/upload/initiate",
+      "file": "khoem-now/API/file-storage.ts"
+    },
+    {
       "method": "POST",
       "path": "/api/v1/gateways",
       "file": "khoem-now/archive/backup-20260920/server.ts"
@@ -1684,6 +1875,246 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "khoem-now/archive/backup-20260920/server.ts"
     },
     {
+      "method": "ANY",
+      "path": "/api/v1/geo/devices/:id/location",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/devices/:id/location/history",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/fences",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/fences/:id",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/fences/:id/events",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/sites/:id/map",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/geo/vehicles/:id/tracking",
+      "file": "khoem-now/API/geolocation-map.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/integrations/:id/disconnect",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/integrations/connect",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/integrations/incoming/:endpointId",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/maintenance/schedules",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/maintenance/schedules/due",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/devices",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/devices/:deviceId/transfer",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/devices/:deviceId/unpair",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/sessions",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/sessions/:id",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/sessions/:id/confirm",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/pairing/sessions/:id/verify-owner",
+      "file": "khoem-now/API/pairing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/jobs/:id",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/providers",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/send",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/send-batch",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/tokens/:id/health",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/push/tokens/cleanup",
+      "file": "khoem-now/API/notification-push.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/generate",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/instances/:id/download",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/schedule",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/scheduled",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/scheduled/:id",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/reports/templates",
+      "file": "khoem-now/API/reporting-export.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/aggregate",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/anomalies",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/dashboards",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/dashboards/:id",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/devices/:id",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/ingest",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/telemetry/platform",
+      "file": "khoem-now/API/analytics-telemetry.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets/:id",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets/:id/assign",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets/:id/attachments",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets/:id/comments",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/tickets/:id/status",
+      "file": "khoem-now/API/maintenance-ticketing.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/webhooks",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/webhooks/:id",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/webhooks/:id/deliveries",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/api/v1/webhooks/:id/test",
+      "file": "khoem-now/API/integration-webhook.ts"
+    },
+    {
       "method": "GET",
       "path": "/api/version",
       "file": "khoem-now/src/server.ts"
@@ -1697,6 +2128,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "GET",
       "path": "/api/vocabulary/:language",
       "file": "khoem-now/src/server.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/auth/",
+      "file": "khoem-now/src/lib/api.ts"
     },
     {
       "method": "POST",
@@ -1752,6 +2188,11 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "method": "POST",
       "path": "/evaluate",
       "file": "khoem-now/src/modules/safety/routes/safety.routes.ts"
+    },
+    {
+      "method": "ANY",
+      "path": "/local/",
+      "file": "gateway/server.js"
     },
     {
       "method": "POST",
@@ -1857,8 +2298,13 @@ export const ROUTES: Record<string, RouteItem[]> = {
     },
     {
       "method": "ANY",
-      "path": "/health",
+      "path": "/creative-out/",
       "file": "server/creative.mjs"
+    },
+    {
+      "method": "ANY",
+      "path": "/health",
+      "file": "server/image-to-3d.mjs"
     }
   ],
   "VTH": []
