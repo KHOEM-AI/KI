@@ -68,8 +68,8 @@
       "id": "kei-editor",
       "name": "KEI (Khmer Editor & Input)",
       "api_id": "ki-api",
-      "url": "http://127.0.0.1:8081",
-      "enabled": false
+      "url": "http://127.0.0.1:5182",
+      "enabled": true
     }
   ]
 }
