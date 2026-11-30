@@ -445,3 +445,22 @@ footer {
     justify-content: center;
   }
 }
+
+/* API Center */
+.apic { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; color: #e2e8f0; }
+.apic h1 { margin: 8px 0 2px; font-size: 26px; }
+.apic-back { color: #38bdf8; text-decoration: none; font-size: 14px; }
+.apic-sub { color: #94a3b8; font-size: 13px; margin: 0 0 14px; }
+.apic-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.apic-tools select, .apic-tools input {
+  background: #0f1b2e; color: #e2e8f0; border: 1px solid #1e3a5f;
+  border-radius: 10px; padding: 10px 12px; font-size: 14px; flex: 1 1 140px;
+}
+.apic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.apic-list li {
+  display: flex; align-items: center; gap: 10px; background: #0f1b2e;
+  border: 1px solid #172a45; border-radius: 10px; padding: 10px 12px; cursor: pointer;
+}
+.apic-m { font: 700 11px monospace; min-width: 48px; }
+.apic-p { font: 13px monospace; flex: 1; word-break: break-all; }
+.apic-t { font-size: 11px; color: #64748b; }
