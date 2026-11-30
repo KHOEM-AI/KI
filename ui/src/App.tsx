@@ -9,7 +9,8 @@ import { kiApi } from "./api.mjs";
 type Status = "loading" | "online" | "offline";
 
 export default function App() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(localStorage.getItem("ki-theme") !== "light");
+  useEffect(() => { localStorage.setItem("ki-theme", dark ? "dark" : "light"); }, [dark]);
   const [status, setStatus] = useState<Status>("loading");
   const [data, setData] = useState<Record<string, unknown>>({});
   const [error, setError] = useState("");
