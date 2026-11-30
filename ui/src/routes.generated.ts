@@ -908,44 +908,9 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "src/server.js"
     },
     {
-      "method": "GET",
-      "path": "/api/hello",
-      "file": "templates-src/api-python-fastapi/main.py"
-    },
-    {
-      "method": "GET",
-      "path": "/health",
-      "file": "templates-src/web-python-flask/app.py"
-    },
-    {
       "method": "ANY",
       "path": "/index.html",
       "file": "src/ui.js"
-    },
-    {
-      "method": "GET",
-      "path": "/notes",
-      "file": "templates-src/api-node-fastify/server.js"
-    },
-    {
-      "method": "POST",
-      "path": "/notes",
-      "file": "templates-src/api-node-fastify/server.js"
-    },
-    {
-      "method": "GET",
-      "path": "/notes/:id",
-      "file": "templates-src/api-node-fastify/server.js"
-    },
-    {
-      "method": "DELETE",
-      "path": "/notes/:id",
-      "file": "templates-src/api-node-fastify/server.js"
-    },
-    {
-      "method": "POST",
-      "path": "/query",
-      "file": "templates-src/ai-rag-service/main.py"
     }
   ],
   "KSV": [

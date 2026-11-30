@@ -9,7 +9,7 @@ const SOURCES = [
   ["KSV", "KSV"], ["CAI", "CAI"], ["MI-K", "MI-K-VISION-3D"], ["VTH", "VTH"]
 ];
 const SKIP = new Set(["node_modules", "dist", "build", ".git", "coverage", "ui", "public",
-  "locales", "khmer", "tests", "test", "__tests__", "generated", "_nested"]);
+  "locales", "khmer", "tests", "test", "__tests__", "generated", "_nested", "templates-src"]);
 const EXT = /\.(mjs|cjs|js|ts|py)$/;
 
 const PATTERNS = [
