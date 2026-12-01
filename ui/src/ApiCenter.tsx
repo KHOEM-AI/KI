@@ -11,7 +11,7 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
-const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health"] }; // other CAI routes need a login session
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
 // sample query values for routes that refuse a bare GET
 const SAMPLE: Record<string, string> = {
