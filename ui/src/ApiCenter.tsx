@@ -16,7 +16,7 @@ const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
 const badge = (c: number | "ERR") =>
-  c === "ERR" || c >= 500 ? "#ef4444" : c >= 400 ? "#f59e0b" : "#22c55e";
+  c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
 
 export default function ApiCenter() {
   const projects = Object.keys(ROUTES);
@@ -73,7 +73,8 @@ export default function ApiCenter() {
 
   const vals = Object.values(st);
   const okN = vals.filter((v) => v.code !== "ERR" && v.code < 400).length;
-  const warnN = vals.filter((v) => v.code !== "ERR" && v.code >= 400 && v.code < 500).length;
+  const lockN = vals.filter((v) => v.code === 401 || v.code === 403).length;
+  const warnN = vals.filter((v) => v.code !== "ERR" && v.code >= 400 && v.code < 500).length - lockN;
   const badN = vals.filter((v) => v.code === "ERR" || v.code >= 500).length;
 
   return (
@@ -97,7 +98,7 @@ export default function ApiCenter() {
       </div>
 
       {vals.length > 0 && (
-        <p className="apic-sub">✅ {okN} · ⚠️ {warnN} · ❌ {badN} (ពិនិត្យរួច {vals.length})</p>
+        <p className="apic-sub">✅ {okN} · 🔒 {lockN} · ⚠️ {warnN} · ❌ {badN} (ពិនិត្យរួច {vals.length})</p>
       )}
 
       <ul className="apic-list">
