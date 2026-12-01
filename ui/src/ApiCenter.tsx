@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import KsvLogin from "./KsvLogin";
 import { ROUTES } from "./routes.generated";
 import { PREFIX } from "./services";
 
-type St = { code: number | "ERR"; ms: number };
+type St = { code: number | "ERR"; ms: number; note?: string; off?: boolean };
 type Row = { method: string; path: string; file: string; project: string };
 
 const METHOD_COLOR: Record<string, string> = {
@@ -12,6 +13,22 @@ const METHOD_COLOR: Record<string, string> = {
 
 const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
+// sample query values for routes that refuse a bare GET
+const SAMPLE: Record<string, string> = {
+  "/api/find": "?q=useChat", "/api/funcs": "?file=src/App.tsx", "/api/read": "?file=src/App.tsx",
+  "/api/code/symbol": "?name=App", "/api/code/dependencies": "?file=src/App.tsx",
+  "/api/code/dependents": "?file=src/App.tsx", "/api/tools/find": "?q=read"
+};
+// some routes listed under KSV are served by its gateway (:4000), not by the KSV API
+const urlOf = (r: Row) => {
+  if (r.project === "KSV" && r.file === "gateway/server.js")
+    return "/p/gw" + r.path + (r.path === "/api/qr" ? "?data=KHOEM-AI" : "");
+  if (r.project === "KSV" && r.file === "gateway/devices/router.js") return "/p/gw/api/ksv" + r.path;
+  return PREFIX[r.project] + r.path + (r.project === "AI" ? SAMPLE[r.path] ?? "" : "");
+};
+// a 404 from these files means the running server never mounts them
+const unmounted = (r: Row) => r.project === "KSV" && /\/archive\/|\/src\/modules\//.test(r.file);
+const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
 const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
@@ -26,6 +43,8 @@ export default function ApiCenter() {
   const [copied, setCopied] = useState("");
   const [st, setSt] = useState<Record<string, St>>({});
   const [busy, setBusy] = useState(false);
+  const [onlyBad, setOnlyBad] = useState(false);
+  const ksvToken = useRef(""); // memory only: never stored
 
   const total = projects.reduce((n, p) => n + ROUTES[p].length, 0);
 
@@ -50,13 +69,22 @@ export default function ApiCenter() {
   const check = async (r: Row) => {
     const t0 = performance.now();
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 6000);
+    const timer = setTimeout(() => ctl.abort(), 90000); // code/health runs tsc: slow on a phone
     let v: St;
     try {
-      const res = await fetch(PREFIX[r.project] + r.path, { signal: ctl.signal });
+      let url = urlOf(r);
+      if (r.project === "AI" && r.path === "/api/colorlight/data") {
+        const list = await (await fetch("/p/ai/api/colorlight", { signal: ctl.signal })).json();
+        url += "?path=" + encodeURIComponent(list.datasets?.[0]?.path ?? "");
+      }
+      const headers: Record<string, string> = {};
+      if (url.startsWith("/p/ksv/") && ksvToken.current) headers.Authorization = "Bearer " + ksvToken.current;
+      const res = await fetch(url, { headers, signal: ctl.signal });
       v = { code: res.status, ms: Math.round(performance.now() - t0) };
-    } catch {
-      v = { code: "ERR", ms: Math.round(performance.now() - t0) };
+      if (res.status >= 400) v.note = (await res.text()).slice(0, 120);
+      v.off = res.status === 404 && unmounted(r);
+    } catch (e) {
+      v = { code: "ERR", ms: Math.round(performance.now() - t0), note: String(e).slice(0, 120) };
     }
     clearTimeout(timer);
     setSt((s) => ({ ...s, [key(r)]: v }));
@@ -74,8 +102,13 @@ export default function ApiCenter() {
   const vals = Object.values(st);
   const okN = vals.filter((v) => v.code !== "ERR" && v.code < 400).length;
   const lockN = vals.filter((v) => v.code === 401 || v.code === 403).length;
-  const warnN = vals.filter((v) => v.code !== "ERR" && v.code >= 400 && v.code < 500).length - lockN;
+  const offN = vals.filter((v) => v.off).length;
+  const warnN = vals.filter((v) => !v.off && v.code !== "ERR" && v.code >= 400 && v.code < 500).length - lockN;
   const badN = vals.filter((v) => v.code === "ERR" || v.code >= 500).length;
+
+  const shown = onlyBad ? rows.filter((r) => st[key(r)] && bad(st[key(r)])) : rows;
+  const report = () => rows.filter((r) => st[key(r)] && bad(st[key(r)]))
+    .map((r) => `${st[key(r)].code} ${r.project} ${r.path} ${st[key(r)].note ?? ""}`).join("\n");
 
   return (
     <div className="apic">
@@ -97,18 +130,22 @@ export default function ApiCenter() {
         </button>
       </div>
 
+      <KsvLogin onToken={(t) => { ksvToken.current = t; }} />
+
       {vals.length > 0 && (
-        <p className="apic-sub">✅ {okN} · 🔒 {lockN} · ⚠️ {warnN} · ❌ {badN} (ពិនិត្យរួច {vals.length})</p>
+        <p className="apic-sub">✅ {okN} · 🔒 {lockN} · ⚠️ {warnN} · ❌ {badN} · ⏸ មិនបាន mount {offN} (ពិនិត្យរួច {vals.length})
+          {" "}<button className="apic-btn" onClick={() => setOnlyBad(!onlyBad)}>{onlyBad ? "បង្ហាញទាំងអស់" : "តែចំណុចមានបញ្ហា"}</button>
+          {" "}<button className="apic-btn" onClick={() => copy(report())}>ចម្លងរបាយការណ៍</button></p>
       )}
 
       <ul className="apic-list">
-        {rows.map((r, i) => {
+        {shown.map((r, i) => {
           const s = st[key(r)];
           return (
-            <li key={key(r) + i} onClick={() => copy(r.path)}>
+            <li key={key(r) + i} title={s?.note} onClick={() => copy(r.path)}>
               <span className="apic-m" style={{ color: METHOD_COLOR[r.method] ?? "#94a3b8" }}>{r.method}</span>
               <span className="apic-p">{r.path}</span>
-              {s && <span className="apic-s" style={{ color: badge(s.code) }}>{s.code} · {s.ms}ms</span>}
+              {s && <span className="apic-s" style={{ color: s.off ? "#94a3b8" : badge(s.code) }}>{s.off ? "⏸ " : ""}{s.code} · {s.ms}ms</span>}
               <span className="apic-t">{copied === r.path ? "copied" : r.project}</span>
               {canCheck(r) && (
                 <button className="apic-go" onClick={(e) => { e.stopPropagation(); check(r); }}>▶</button>
