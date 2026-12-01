@@ -20,6 +20,16 @@ export function Registry() {
 
 type S = { code: number | "ERR"; ms: number };
 
+
+// Returns an HTTP status. UI pages (direct) are probed on their own port with no-cors:
+// the promise resolves when the server answers and rejects when the port is closed.
+async function probe(s: (typeof SERVICES)[number]): Promise<number> {
+  if (s.direct) {
+    await fetch(`${location.protocol}//${location.hostname}:${s.port}${s.url}`, { mode: "no-cors" });
+    return 200;
+  }
+  return (await fetch(s.url)).status;
+}
 export function Monitor() {
   const [st, setSt] = useState<Record<string, S>>({});
 
@@ -27,8 +37,8 @@ export function Monitor() {
     await Promise.all(SERVICES.map(async (s) => {
       const t0 = performance.now();
       try {
-        const res = await fetch(s.url);
-        setSt((o) => ({ ...o, [s.name]: { code: res.status, ms: Math.round(performance.now() - t0) } }));
+        const code = await probe(s);
+        setSt((o) => ({ ...o, [s.name]: { code, ms: Math.round(performance.now() - t0) } }));
       } catch {
         setSt((o) => ({ ...o, [s.name]: { code: "ERR", ms: Math.round(performance.now() - t0) } }));
       }
