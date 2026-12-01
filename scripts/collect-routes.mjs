@@ -21,7 +21,7 @@ const PATTERNS = [
   [/\bpath\s*:\s*(['"`])(\/[^'"`\s]*)\1/g, null, 2]
 ];
 const BAD = /^\/(home|data\/data|usr|tmp|mnt|etc|var|storage|sdcard|dev|proc|bin)(\/|$)/;
-const ok = (p) => p.length > 1 && !p.includes("${") && !BAD.test(p);
+const ok = (p) => p.replace(/\/+$/, "").length > 0 && p.length > 1 && !p.includes("${") && !BAD.test(p);
 
 function* walk(dir) {
   let list = [];
@@ -50,6 +50,7 @@ for (const [name, rel0] of SOURCES) {
         let method = mi ? m[mi].toUpperCase() : "ANY";
         if (method === "ALL") method = "ANY";
         let p2 = p.length > 1 ? p.replace(/\/+$/, "") : p;
+        if (!p2) continue;
         if (name === "KI" && rel === "v1.mjs" && !p2.startsWith("/v1")) p2 = "/v1" + p2;
         seen.set(method + " " + p2, { method, path: p2, file: rel });
       }

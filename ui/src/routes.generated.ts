@@ -827,13 +827,7 @@ export const ROUTES: Record<string, RouteItem[]> = {
       "file": "src/server/server.mjs"
     }
   ],
-  "KHOEM_AI": [
-    {
-      "method": "ANY",
-      "path": "",
-      "file": "KHOEM_AI/localization/src/api/server.ts"
-    }
-  ],
+  "KHOEM_AI": [],
   "EI-T": [
     {
       "method": "ANY",
@@ -914,11 +908,6 @@ export const ROUTES: Record<string, RouteItem[]> = {
     }
   ],
   "KSV": [
-    {
-      "method": "ANY",
-      "path": "",
-      "file": "scripts/i18n-parse.mjs"
-    },
     {
       "method": "GET",
       "path": "/:commandId",
