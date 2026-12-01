@@ -33,8 +33,14 @@ const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !
 const ANY_GET: Record<string, string[]> = {
   "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories"]
 };
+// ANY routes are checked with GET unless the path name suggests it creates, changes or deletes data.
+const UNSAFE = /(generate|upload|edit|delete|remove|create|write|kill|resume|restore|clear|reset|import|forget|update|apply|login|logout|process|effects|tts|sfx|run|execute|approve|reject|merge|seed|propose|rename|replace|append|bulk|backup)/i;
+const anySafe = (r: Row) =>
+  r.project === "IQ-AI"
+    ? (ANY_GET["IQ-AI"] ?? []).includes(r.path)
+    : !UNSAFE.test(r.path) && !/[:*]/.test(r.path);
 const canCheck = (r: Row) =>
-  (r.method === "GET" || (r.method === "ANY" && (r.project === "KI" || (ANY_GET[r.project] ?? []).includes(r.path)))) &&
+  (r.method === "GET" || (r.method === "ANY" && anySafe(r))) &&
   PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
 const badge = (c: number | "ERR") =>
@@ -96,7 +102,7 @@ export default function ApiCenter() {
   };
 
   const checkAll = async () => {
-    const todo = rows.filter(canCheck).slice(0, 200);
+    const todo = rows.filter(canCheck).slice(0, 600);
     let i = 0;
     setBusy(true);
     const worker = async () => { while (i < todo.length) await check(todo[i++]); };
