@@ -468,3 +468,12 @@ a.nav-item { text-decoration: none; color: inherit; }
 /* API Center: mobile overflow fix */
 .apic { box-sizing: border-box; overflow-x: hidden; }
 .apic-tools select, .apic-tools input { box-sizing: border-box; min-width: 0; max-width: 100%; flex: 1 1 140px; }
+
+/* API Center: overflow fix 2 (page must never be wider than the screen) */
+.apic { width: 100%; max-width: min(900px, 100vw); }
+.apic input, .apic select, .apic button, .apic textarea { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.apic input, .apic select { width: 100%; }
+.apic p, .apic h1 { overflow-wrap: anywhere; }
+.apic-list, .apic-list li { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.apic-p { min-width: 0; }
+.apic-s { white-space: normal; overflow-wrap: anywhere; }
