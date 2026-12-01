@@ -46,6 +46,22 @@ const canCheck = (r: Row) =>
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
 
+// every row always shows a status label (never blank)
+const tag = (r: Row, s?: St): { text: string; color: string } => {
+  if (!s) {
+    return canCheck(r)
+      ? { text: "⚪ មិនទាន់ពិនិត្យ (ចុច ▶)", color: "#94a3b8" }
+      : { text: "⚪ មិនតេស្តស្វ័យប្រវត្តិ", color: "#64748b" };
+  }
+  const c = s.code;
+  if (s.off) return { text: `⏸ មិនទាន់ភ្ជាប់ · ${c}`, color: "#f59e0b" };
+  if (c === "ERR") return { text: "🔴 មិនទាន់ភ្ជាប់ (គ្មានចម្លើយ)", color: "#ef4444" };
+  if (c >= 500) return { text: `❌ បរាជ័យ · ${c} · ${s.ms}ms`, color: "#ef4444" };
+  if (c === 401 || c === 403) return { text: `🔒 ត្រូវការ login · ${c}`, color: "#38bdf8" };
+  if (c >= 400) return { text: `⚠️ ${c} · ${s.ms}ms`, color: "#f59e0b" };
+  return { text: `✅ ភ្ជាប់ · ${c} · ${s.ms}ms`, color: "#22c55e" };
+};
+
 export default function ApiCenter() {
   const projects = Object.keys(ROUTES);
   const [project, setProject] = useState("ALL");
@@ -156,7 +172,7 @@ export default function ApiCenter() {
             <li key={key(r) + i} title={s?.note} onClick={() => copy(r.path)}>
               <span className="apic-m" style={{ color: METHOD_COLOR[r.method] ?? "#94a3b8" }}>{r.method}</span>
               <span className="apic-p">{r.path}</span>
-              {s && <span className="apic-s" style={{ color: s.off ? "#94a3b8" : badge(s.code) }}>{s.off ? "⏸ " : ""}{s.code} · {s.ms}ms</span>}
+              <span className="apic-s" style={{ color: tag(r, s).color }}>{tag(r, s).text}</span>
               <span className="apic-t">{copied === r.path ? "copied" : r.project}</span>
               {canCheck(r) && (
                 <button className="apic-go" onClick={(e) => { e.stopPropagation(); check(r); }}>▶</button>
