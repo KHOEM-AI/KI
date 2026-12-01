@@ -464,3 +464,7 @@ a.nav-item { text-decoration: none; color: inherit; }
 .apic-s { font: 700 11px monospace; white-space: nowrap; }
 .apic-go { background: transparent; border: 1px solid var(--border); color: var(--accent); border-radius: 8px; padding: 2px 8px; }
 .apic-pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font: 12px monospace; overflow: auto; max-height: 70vh; color: var(--text); }
+
+/* API Center: mobile overflow fix */
+.apic { box-sizing: border-box; overflow-x: hidden; }
+.apic-tools select, .apic-tools input { box-sizing: border-box; min-width: 0; max-width: 100%; flex: 1 1 140px; }
