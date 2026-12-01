@@ -29,8 +29,13 @@ const urlOf = (r: Row) => {
 // a 404 from these files means the running server never mounts them
 const unmounted = (r: Row) => r.project === "KSV" && /\/archive\/|\/src\/modules\//.test(r.file);
 const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
+// IQ-AI lists every route as ANY (it matches paths by hand). These are read-only lists, so they are checked with GET.
+const ANY_GET: Record<string, string[]> = {
+  "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories"]
+};
 const canCheck = (r: Row) =>
-  (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
+  (r.method === "GET" || (r.method === "ANY" && (r.project === "KI" || (ANY_GET[r.project] ?? []).includes(r.path)))) &&
+  PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
