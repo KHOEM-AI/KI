@@ -3,18 +3,18 @@ import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// KI_API_TOKEN is read server-side only: never bundled, never committed.
-function readToken(): string {
+// Values from ../.env are read server-side only: never bundled, never committed.
+function readEnv(name: string): string {
   try {
     const envPath = fileURLToPath(new URL("../.env", import.meta.url));
-    const line = readFileSync(envPath, "utf8").split("\n").find((l) => l.startsWith("KI_API_TOKEN="));
-    return line ? line.slice("KI_API_TOKEN=".length).trim().replace(/^["']|["']$/g, "") : "";
+    const line = readFileSync(envPath, "utf8").split("\n").find((l) => l.startsWith(name + "="));
+    return line ? line.slice(name.length + 1).trim().replace(/^["']|["']$/g, "") : "";
   } catch {
     return "";
   }
 }
 
-const token = readToken();
+const token = readEnv("KI_API_TOKEN");
 const KI = "http://127.0.0.1:5001";
 const headers = token ? { "x-ki-token": token } : {};
 
@@ -23,16 +23,37 @@ const OTHERS: Record<string, number> = {
   ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181
 };
 
+// Credentials the services ask for (see data/apis.json: auth, auth_header, env_key). Added here, on the server,
+// so the API Center can check the protected GET routes. They are added only to a same-origin GET from this UI:
+// other web pages and every POST/PUT/DELETE get nothing. KSV (/p/ksv) is not listed: it needs the user's own login.
+const bearer = (v: string) => (v ? "Bearer " + v : "");
+const CREDS: Record<string, [string, string]> = {
+  ai: ["x-api-key", readEnv("KHOEM_API_KEY")],
+  iqai: ["authorization", bearer(readEnv("IQAI_TOKEN"))],
+  gw: ["x-gateway-token", readEnv("KSV_GATEWAY_TOKEN")]
+};
+const OWN = ["http://localhost:5179", "http://127.0.0.1:5179"];
+const ownGet = (req: { method?: string; headers: Record<string, string | string[] | undefined> }) => {
+  const site = req.headers["sec-fetch-site"]; // browsers always send it; curl on this phone does not
+  const origin = req.headers.origin;
+  return req.method === "GET" && (site === undefined || site === "same-origin" || site === "none") &&
+    (origin === undefined || OWN.includes(String(origin)));
+};
+
 const proxy: Record<string, any> = {
   "/api": { target: KI, changeOrigin: true, headers },
   "/v1": { target: KI, changeOrigin: true, headers },
   "/gw": { target: KI, changeOrigin: true, headers }
 };
 for (const [k, port] of Object.entries(OTHERS)) {
+  const cred = CREDS[k];
   proxy[`/p/${k}`] = {
     target: `http://127.0.0.1:${port}`,
     changeOrigin: true,
-    rewrite: (p: string) => p.replace(new RegExp(`^/p/${k}`), "") || "/"
+    rewrite: (p: string) => p.replace(new RegExp(`^/p/${k}`), "") || "/",
+    ...(cred && cred[1]
+      ? { configure: (px: any) => px.on("proxyReq", (pr: any, req: any) => { if (ownGet(req)) pr.setHeader(cred[0], cred[1]); }) }
+      : {})
   };
 }
 
