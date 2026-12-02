@@ -477,3 +477,27 @@ a.nav-item { text-decoration: none; color: inherit; }
 .apic-list, .apic-list li { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .apic-p { min-width: 0; }
 .apic-s { white-space: normal; overflow-wrap: anywhere; }
+
+/* project pages */
+.pp-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.pp-pill { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 13px; text-decoration: none; }
+.pp-pill.on { border-color: var(--accent); color: var(--accent); }
+.pp-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; min-width: 0; }
+.pp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pp-head strong { font-size: 14px; }
+.pp-path { font: 11px monospace; color: var(--muted); flex: 1; overflow-wrap: anywhere; }
+.pp-badge { font: 700 11px monospace; }
+.pp-go { background: transparent; border: 1px solid var(--border); color: var(--accent); border-radius: 8px; padding: 2px 10px; width: auto !important; }
+.pp-kv { display: grid; gap: 4px; margin-top: 8px; }
+.pp-row { display: flex; flex-wrap: wrap; gap: 4px 10px; border-top: 1px solid var(--border); padding-top: 4px; min-width: 0; }
+.pp-k { font: 12px monospace; color: var(--muted); min-width: 90px; }
+.pp-v { font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+.pp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.pp-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: 12px; }
+.pp-more { color: var(--muted); font-size: 12px; }
+.pp-scroll { overflow-x: auto; max-width: 100%; margin-top: 6px; }
+.pp-table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.pp-table th, .pp-table td { border-bottom: 1px solid var(--border); padding: 4px 8px; text-align: left; white-space: nowrap; }
+.pp-table th { color: var(--muted); font-weight: 600; }
+.pp-pre { background: var(--bg); border-radius: 8px; padding: 8px; font: 11px monospace; overflow: auto; max-height: 260px; color: var(--text); }
+.pp-raw summary { font-size: 11px; color: var(--muted); margin-top: 6px; cursor: pointer; }

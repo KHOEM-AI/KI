@@ -4,6 +4,7 @@ import App from "./App";
 import ApiCenter from "./ApiCenter";
 import { Registry, Monitor } from "./Pages";
 import Apps from "./Apps";
+import ProjectPage from "./ProjectPage";
 import "./styles.css";
 
 function Root() {
@@ -19,6 +20,7 @@ function Root() {
   if (hash === "#/registry") return wrap(<Registry />);
   if (hash === "#/monitor") return wrap(<Monitor />);
   if (hash === "#/apps") return wrap(<Apps />);
+  if (hash.startsWith("#/project/")) return wrap(<ProjectPage project={decodeURIComponent(hash.slice(10))} />);
   return <App />;
 }
 
