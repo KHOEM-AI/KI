@@ -11,7 +11,7 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
-const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health"] }; // other CAI routes need a login session
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
 // sample query values for routes that refuse a bare GET
 const SAMPLE: Record<string, string> = {
@@ -33,11 +33,38 @@ const unmounted = (r: Row) => r.project === "KSV" &&
 const SLOW = new Set(["/api/code/health", "/api/code/findings", "/api/integrity"]);
 const isSlow = (r: Row) => r.project === "AI" && SLOW.has(r.path);
 const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
+// IQ-AI lists every route as ANY (it matches paths by hand). These are read-only lists, so they are checked with GET.
+const ANY_GET: Record<string, string[]> = {
+  "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories"]
+};
+// ANY routes are checked with GET unless the path name suggests it creates, changes or deletes data.
+const UNSAFE = /(generate|upload|edit|delete|remove|create|write|kill|resume|restore|clear|reset|import|forget|update|apply|login|logout|process|effects|tts|sfx|run|execute|approve|reject|merge|seed|propose|rename|replace|append|bulk|backup)/i;
+const anySafe = (r: Row) =>
+  r.project === "IQ-AI"
+    ? (ANY_GET["IQ-AI"] ?? []).includes(r.path)
+    : !UNSAFE.test(r.path) && !/[:*]/.test(r.path);
 const canCheck = (r: Row) =>
-  (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
+  (r.method === "GET" || (r.method === "ANY" && anySafe(r))) &&
+  PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
+
+// every row always shows a status label (never blank)
+const tag = (r: Row, s?: St): { text: string; color: string } => {
+  if (!s) {
+    return canCheck(r)
+      ? { text: "⚪ មិនទាន់ពិនិត្យ (ចុច ▶)", color: "#94a3b8" }
+      : { text: "⚪ មិនតេស្តស្វ័យប្រវត្តិ", color: "#64748b" };
+  }
+  const c = s.code;
+  if (s.off) return { text: `⏸ មិនទាន់ភ្ជាប់ · ${c}`, color: "#f59e0b" };
+  if (c === "ERR") return { text: "🔴 មិនទាន់ភ្ជាប់ (គ្មានចម្លើយ)", color: "#ef4444" };
+  if (c >= 500) return { text: `❌ បរាជ័យ · ${c} · ${s.ms}ms`, color: "#ef4444" };
+  if (c === 401 || c === 403) return { text: `🔒 ត្រូវការ login · ${c}`, color: "#38bdf8" };
+  if (c >= 400) return { text: `⚠️ ${c} · ${s.ms}ms`, color: "#f59e0b" };
+  return { text: `✅ ភ្ជាប់ · ${c} · ${s.ms}ms`, color: "#22c55e" };
+};
 
 export default function ApiCenter() {
   const projects = Object.keys(ROUTES);
@@ -95,7 +122,7 @@ export default function ApiCenter() {
   };
 
   const checkAll = async () => {
-    const todo = rows.filter(canCheck).slice(0, 200);
+    const todo = rows.filter(canCheck).slice(0, 600);
     let i = 0;
     setBusy(true);
     const fast = todo.filter((r) => !isSlow(r));
@@ -151,7 +178,7 @@ export default function ApiCenter() {
             <li key={key(r) + i} title={s?.note} onClick={() => copy(r.path)}>
               <span className="apic-m" style={{ color: METHOD_COLOR[r.method] ?? "#94a3b8" }}>{r.method}</span>
               <span className="apic-p">{r.path}</span>
-              {s && <span className="apic-s" style={{ color: s.off ? "#94a3b8" : badge(s.code) }}>{s.off ? "⏸ " : ""}{s.code} · {s.ms}ms</span>}
+              <span className="apic-s" style={{ color: tag(r, s).color }}>{tag(r, s).text}</span>
               <span className="apic-t">{copied === r.path ? "copied" : r.project}</span>
               {canCheck(r) && (
                 <button className="apic-go" onClick={(e) => { e.stopPropagation(); check(r); }}>▶</button>
