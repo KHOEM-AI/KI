@@ -33,16 +33,15 @@ const unmounted = (r: Row) => r.project === "KSV" &&
 const SLOW = new Set(["/api/code/health", "/api/code/findings", "/api/integrity"]);
 const isSlow = (r: Row) => r.project === "AI" && SLOW.has(r.path);
 const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
-// IQ-AI lists every route as ANY (it matches paths by hand). These are read-only lists, so they are checked with GET.
+// Some servers list every route as ANY (they match paths by hand), so the method is unknown.
+// Only paths named here are checked with GET (read-only lists). Any other ANY route is never fetched.
 const ANY_GET: Record<string, string[]> = {
-  "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories"]
+  "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/audio/voices", "/api/v1/audio/sfx",
+    "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories", "/api/v1/videos/effects"],
+  "EI-T": ["/health", "/v1/functions"],
+  "MI-K": ["/health"]
 };
-// ANY routes are checked with GET unless the path name suggests it creates, changes or deletes data.
-const UNSAFE = /(generate|upload|edit|delete|remove|create|write|kill|resume|restore|clear|reset|import|forget|update|apply|login|logout|process|effects|tts|sfx|run|execute|approve|reject|merge|seed|propose|rename|replace|append|bulk|backup)/i;
-const anySafe = (r: Row) =>
-  r.project === "IQ-AI"
-    ? (ANY_GET["IQ-AI"] ?? []).includes(r.path)
-    : !UNSAFE.test(r.path) && !/[:*]/.test(r.path);
+const anySafe = (r: Row) => (ANY_GET[r.project] ?? []).includes(r.path);
 const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && anySafe(r))) &&
   PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
@@ -179,7 +178,7 @@ export default function ApiCenter() {
               <span className="apic-m" style={{ color: METHOD_COLOR[r.method] ?? "#94a3b8" }}>{r.method}</span>
               <span className="apic-p">{r.path}</span>
               <span className="apic-s" style={{ color: tag(r, s).color }}>{tag(r, s).text}</span>
-              <span className="apic-t">{copied === r.path ? "copied" : r.project}</span>
+              <span className="apic-t">{copied && copied === r.path ? "copied" : r.project}</span>
               {canCheck(r) && (
                 <button className="apic-go" onClick={(e) => { e.stopPropagation(); check(r); }}>▶</button>
               )}
