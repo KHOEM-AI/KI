@@ -5,6 +5,7 @@ import {
   Wifi, Zap
 } from "lucide-react";
 import { kiApi } from "./api.mjs";
+import { PROJECTS } from "./ProjectPage";
 
 type Status = "loading" | "online" | "offline";
 
@@ -72,7 +73,7 @@ export default function App() {
         <a className="nav-item" href="#/api-center"><Server /> API Center</a>
         <a className="nav-item" href="#/apps"><Layers3 /> Apps</a>
         <div className="nav-label">PROJECTS</div>
-        {["KI", "AI", "IQ-AI", "KHOEM_AI", "KSV", "EI-T", "CIDC", "CAI"].map((p) => (
+        {PROJECTS.map((p) => (
           <a className="nav-item" key={p} href={"#/project/" + p}><Server /> {p}</a>
         ))}
         <a className="nav-item" href="#/registry"><Database /> Data Registry</a>
