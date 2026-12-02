@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import ApiCenter from "./ApiCenter";
 import { Registry, Monitor } from "./Pages";
+import Apps from "./Apps";
 import "./styles.css";
 
 function Root() {
@@ -17,6 +18,7 @@ function Root() {
   if (hash === "#/api-center") return wrap(<ApiCenter />);
   if (hash === "#/registry") return wrap(<Registry />);
   if (hash === "#/monitor") return wrap(<Monitor />);
+  if (hash === "#/apps") return wrap(<Apps />);
   return <App />;
 }
 

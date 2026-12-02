@@ -70,6 +70,7 @@ export default function App() {
         <div className="nav-label">WORKSPACE</div>
         <a className="nav-item selected" href="#/"><Activity /> Overview</a>
         <a className="nav-item" href="#/api-center"><Server /> API Center</a>
+        <a className="nav-item" href="#/apps"><Layers3 /> Apps</a>
         <a className="nav-item" href="#/registry"><Database /> Data Registry</a>
         <a className="nav-item" href="#/monitor"><Cpu /> System Monitor</a>
 
