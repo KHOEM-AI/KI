@@ -27,7 +27,11 @@ const urlOf = (r: Row) => {
   return PREFIX[r.project] + r.path + (r.project === "AI" ? SAMPLE[r.path] ?? "" : "");
 };
 // a 404 from these files means the running server never mounts them
-const unmounted = (r: Row) => r.project === "KSV" && /\/archive\/|\/src\/modules\//.test(r.file);
+const unmounted = (r: Row) => r.project === "KSV" &&
+  (/\/archive\/|\/src\/modules\/|\/API\/|\/src\/lib\//.test(r.file) || r.path === "/local");
+// these run tsc or a full scan: check them one at a time, last, with a long wait
+const SLOW = new Set(["/api/code/health", "/api/code/findings", "/api/integrity"]);
+const isSlow = (r: Row) => r.project === "AI" && SLOW.has(r.path);
 const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
 const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && r.project === "KI")) && PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
@@ -69,7 +73,7 @@ export default function ApiCenter() {
   const check = async (r: Row) => {
     const t0 = performance.now();
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 90000); // code/health runs tsc: slow on a phone
+    const timer = setTimeout(() => ctl.abort(), isSlow(r) ? 240000 : 90000); // code/health runs tsc: slow on a phone
     let v: St;
     try {
       let url = urlOf(r);
@@ -94,8 +98,10 @@ export default function ApiCenter() {
     const todo = rows.filter(canCheck).slice(0, 200);
     let i = 0;
     setBusy(true);
-    const worker = async () => { while (i < todo.length) await check(todo[i++]); };
+    const fast = todo.filter((r) => !isSlow(r));
+    const worker = async () => { while (i < fast.length) await check(fast[i++]); };
     await Promise.all([worker(), worker(), worker(), worker()]);
+    for (const r of todo.filter(isSlow)) await check(r);
     setBusy(false);
   };
 
