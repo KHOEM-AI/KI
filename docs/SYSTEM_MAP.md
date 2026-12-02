@@ -12,8 +12,9 @@
 | **IQ-AI** | សំឡេង វីដេអូ រូបភាព | `8799` |
 | **KSV** | បញ្ជាឧបករណ៍អេឡិចត្រូនិចទូទៅ (gateway · API · UI) | gateway `4000` · API `3000` · UI `5173` |
 | **khoem-now** | ពណ៌ និងអំពូល (ទិន្នន័យកណ្តាល · repo `~/khoem-now`។ ចំណាំ៖ `KSV/khoem-now` ជា KSV API ហើយ `KEI/khoem-now` ជា App KEI គឺជាថតផ្សេងគ្នា) | គ្មានច្រក — ជាឯកសារក្នុង `data/` |
+| **KI UI** | ផ្ទាំង Dashboard · API Center · Apps · ទំព័រ project (Vite, `~/KI/ui`) | `5179` |
 | **KHOEM_AI** | ភាសា និងកូដ | `8790` |
-| **KEI** | **ក្នុង repo ឥឡូវ**៖ Khmer Editor & Input (ក្តារចុចខ្មែរ + editor, React Native/Expo)។ **តួនាទីគ្រោង**៖ ការពារប្រព័ន្ធ (ការពារពិតឥឡូវនៅក្នុង KI៖ token, scope, default-deny) | គ្មានច្រក |
+| **KEI** | **ក្នុង repo ឥឡូវ**៖ Khmer Editor & Input (ក្តារចុចខ្មែរ + editor, React Native/Expo)។ **តួនាទីគ្រោង**៖ ការពារប្រព័ន្ធ (ការពារពិតឥឡូវនៅក្នុង KI៖ token, scope, default-deny) · web = Expo ក្នុងសាខា `web-preview` ចាប់ផ្តើមដោយ `ai` | web `5182` |
 | **EI-T** | គណិតវិទ្យាត្រឹមត្រូវ | `3100` |
 | **CAI** | ស្គេនរូបថតរាប់ចំនួន និងទីតាំង | scan `5180` · share `5181` |
 | **VTH vault** | Vault វិញ្ញាបនបត្រ (UI ក្នុងស្រុក `/VTH/` តាម `/ki-api` ទៅ KI) | `5177` |

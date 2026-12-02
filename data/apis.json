@@ -349,6 +349,33 @@
         "/command"
       ],
       "note": "Commands: GET_STATUS (battery), VIBRATE (100..2000 ms), SPEAK and NOTIFY (fixed phrases only), 1 s cooldown. Started by `ai` (KSV/ai.sh), loopback only. POST /command with header x-phone-token (token in ~/.phone-bridge-token, exported as PHONE_BRIDGE_TOKEN; fails closed with 503 if unset). Read from KSV/gateway/tools on 2026-11-30, not run from here. GET answers 404, so /api/status shows 'up' (listening). Not forwarded by the KI gateway (no /gw alias): device control stays in KSV."
+    },
+    {
+      "id": "kei-web",
+      "name": "KEI web (Khmer Editor & Input)",
+      "type": "ui",
+      "base_url": "http://127.0.0.1:5182",
+      "health": "",
+      "auth": "none",
+      "env_key": "",
+      "enabled": true,
+      "repo": "KHOEM-AI/KEI",
+      "note": "Expo web (Metro) from the branch web-preview of ~/KEI, started by `ai` (KEI block in ~/KSV/ai.sh), log ~/kei-web.log. GET / answers 200 with page title 'kei-khmer-editor'. Role in the repo today: Khmer keyboard and editor; the planned system-protection role is not in this code.",
+      "checked": "2026-12-01",
+      "verified": "2026-12-01",
+      "verified_routes": ["/"]
+    },
+    {
+      "id": "ki-ui",
+      "name": "KI UI (dashboard, API Center, project pages)",
+      "type": "ui",
+      "base_url": "http://127.0.0.1:5179",
+      "health": "",
+      "auth": "none",
+      "env_key": "",
+      "enabled": true,
+      "repo": "KHOEM-AI/KI",
+      "note": "Vite dev server of ~/KI/ui, started by `ai` (log ~/ki-ui.log). Its server-side proxy adds the KI token and, for same-origin GET only, the AI / IQ-AI / gateway credentials (vite.config.ts); KSV is never given a credential (user logs in). `ai` status showed it up on 2026-12-02; no route was checked by this registry."
     }
   ]
 }
