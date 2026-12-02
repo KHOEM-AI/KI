@@ -29,7 +29,7 @@ export default function KsvLogin({ onToken }: { onToken: (t: string) => void }) 
         setMsg("សូមបញ្ចូលកូដ MFA");
       } else setMsg(`ចូលមិនបាន (${res.status}) ${j.message ?? ""}`);
     } catch {
-      setMsg("ភ្ជាប់ KSV API មិនបាន (ពិនិត្យថា ai កំពុងរត់ KSV :3000 និង KI UI :5179)");
+      setMsg("ភ្ជាប់ KSV API មិនបាន");
     }
   };
 
@@ -47,7 +47,7 @@ export default function KsvLogin({ onToken }: { onToken: (t: string) => void }) 
           <input type="password" placeholder="KSV password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </>
       )}
-      <button className="apic-btn" type="submit" disabled={challenge ? !code.trim() : !email.trim() || !password}>🔓 ដោះសោ KSV</button>
+      <button className="apic-btn" type="submit">🔓 ដោះសោ KSV</button>
       {msg && <span className="apic-sub">{msg}</span>}
     </form>
   );
