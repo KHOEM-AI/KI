@@ -35,3 +35,6 @@ Token ទុកក្នុង `~/.cidc_env` (មិន push)។ Repo៖ https:/
 
 ## Start
 `ai` (from `~/KSV/ai.sh`) starts the KI API on :5001 together with the other services; `./ai.sh` here forwards to it. KI alone: `PORT=5001 node src/server.mjs`. Tests: `npm test` (starts a temporary server on :5901 with a temporary HOME).
+
+## ផែនទីម៉ូឌុល (Module map)
+ម៉ូឌុលទាំងអស់របស់ KHOEM-AI (KI, AI, IQ-AI, KSV, KEI, CAI ...) សូមមើល `docs/MODULES.md`។
