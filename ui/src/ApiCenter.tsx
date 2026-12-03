@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState } from "react";
 import KsvLogin from "./KsvLogin";
-import { ROUTES } from "./routes.generated";
+import { ROUTES, SOURCE_ONLY_ROUTES } from "./routes.generated";
 import { PREFIX, SERVICES } from "./services";
 
 type St = { code: number | "ERR"; ms: number; note?: string; off?: boolean };
-type Row = { method: string; path: string; file: string; project: string };
+type Row = { method: string; path: string; file: string; project: string; sourceOnly?: boolean };
 
 const METHOD_COLOR: Record<string, string> = {
   GET: "#22c55e", POST: "#38bdf8", PUT: "#f59e0b",
@@ -12,7 +12,7 @@ const METHOD_COLOR: Record<string, string> = {
 };
 
 const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules"] }; // other CAI routes need a login session
-const key = (r: Row) => r.project + " " + r.method + " " + r.path;
+const key = (r: Row) => (r.sourceOnly ? "SOURCE " : "ACTIVE ") + r.project + " " + r.method + " " + r.path;
 
 type ServiceSt = { code: number | "ERR"; ms: number };
 
@@ -72,6 +72,7 @@ const ANY_GET: Record<string, string[]> = {
 };
 const anySafe = (r: Row) => (ANY_GET[r.project] ?? []).includes(r.path);
 const canCheck = (r: Row) =>
+  !r.sourceOnly &&
   (r.method === "GET" || (r.method === "ANY" && anySafe(r))) &&
   PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
@@ -80,6 +81,7 @@ const badge = (c: number | "ERR") =>
 
 // every row always shows a status label (never blank)
 const tag = (r: Row, s?: St): { text: string; color: string } => {
+  if (r.sourceOnly) return { text: "📄 Source-only · មិនទាន់បញ្ជាក់ថា Mounted", color: "#f59e0b" };
   if (!s) {
     return canCheck(r)
       ? { text: "⚪ មិនទាន់ពិនិត្យ (ចុច ▶)", color: "#94a3b8" }
@@ -95,7 +97,8 @@ const tag = (r: Row, s?: St): { text: string; color: string } => {
 };
 
 export default function ApiCenter() {
-  const projects = Object.keys(ROUTES);
+  const projects = [...new Set([...Object.keys(ROUTES), ...Object.keys(SOURCE_ONLY_ROUTES)])].sort();
+  const [routeScope, setRouteScope] = useState("ACTIVE");
   const [project, setProject] = useState("ALL");
   const [method, setMethod] = useState("ALL");
   const [q, setQ] = useState("");
@@ -120,17 +123,27 @@ export default function ApiCenter() {
   const [onlyBad, setOnlyBad] = useState(false);
   const ksvToken = useRef(""); // memory only: never stored
 
-  const total = projects.reduce((n, p) => n + ROUTES[p].length, 0);
+  const activeTotal = Object.values(ROUTES).reduce((n, list) => n + list.length, 0);
+  const sourceTotal = Object.values(SOURCE_ONLY_ROUTES).reduce((n, list) => n + list.length, 0);
+  const total = routeScope === "ACTIVE" ? activeTotal :
+    routeScope === "SOURCE_ONLY" ? sourceTotal : activeTotal + sourceTotal;
 
   const rows: Row[] = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return projects
-      .flatMap((p) => ROUTES[p].map((r) => ({ ...r, project: p })))
-      .filter((r) =>
-        (project === "ALL" || r.project === project) &&
-        (method === "ALL" || r.method === method) &&
-        (!needle || r.path.toLowerCase().includes(needle)));
-  }, [project, method, q]);
+    const active = Object.entries(ROUTES).flatMap(([p, list]) =>
+      list.map((r) => ({ ...r, project: p, sourceOnly: false }))
+    );
+    const sourceOnly = Object.entries(SOURCE_ONLY_ROUTES).flatMap(([p, list]) =>
+      list.map((r) => ({ ...r, project: p, sourceOnly: true }))
+    );
+    const selected = routeScope === "ACTIVE" ? active :
+      routeScope === "SOURCE_ONLY" ? sourceOnly : [...active, ...sourceOnly];
+
+    return selected.filter((r) =>
+      (project === "ALL" || r.project === project) &&
+      (method === "ALL" || r.method === method) &&
+      (!needle || r.path.toLowerCase().includes(needle)));
+  }, [routeScope, project, method, q]);
 
   const copy = async (text: string) => {
     try {
@@ -264,9 +277,17 @@ export default function ApiCenter() {
       </section>
 
       <div className="apic-tools">
+        <select value={routeScope} onChange={(e) => setRouteScope(e.target.value)}>
+          <option value="ACTIVE">Active Routes ({activeTotal})</option>
+          <option value="SOURCE_ONLY">Source-only ({sourceTotal})</option>
+          <option value="ALL">All Routes ({activeTotal + sourceTotal})</option>
+        </select>
         <select value={project} onChange={(e) => setProject(e.target.value)}>
           <option value="ALL">គ្រប់ project</option>
-          {projects.map((p) => <option key={p} value={p}>{p} ({ROUTES[p].length})</option>)}
+          {projects.map((p) => {
+            const count = (ROUTES[p]?.length ?? 0) + (SOURCE_ONLY_ROUTES[p]?.length ?? 0);
+            return <option key={p} value={p}>{p} ({count})</option>;
+          })}
         </select>
         <select value={method} onChange={(e) => setMethod(e.target.value)}>
           {["ALL", "GET", "POST", "PUT", "PATCH", "DELETE", "ANY"].map((m) => <option key={m}>{m}</option>)}
