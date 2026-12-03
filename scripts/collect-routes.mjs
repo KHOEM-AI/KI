@@ -41,8 +41,16 @@ for (const [name, rel0] of SOURCES) {
   if (!fs.existsSync(dir)) { console.log("SKIP (not found):", dir); continue; }
   const seen = new Map();
   for (const file of walk(dir)) {
+    const rel = path.relative(dir, file).split(path.sep).join("/");
+
+    // KSV: collect only files used by the active API and gateway processes.
+    if (name === "KSV" && !new Set([
+      "khoem-now/src/server.ts",
+      "gateway/server.js",
+      "gateway/devices/router.js"
+    ]).has(rel)) continue;
+
     const src = fs.readFileSync(file, "utf8");
-    const rel = path.relative(dir, file);
     for (const [re, mi, pi] of PATTERNS) {
       for (const m of src.matchAll(re)) {
         const p = m[pi];

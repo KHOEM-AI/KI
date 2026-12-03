@@ -21,14 +21,13 @@ export function Registry() {
 type S = { code: number | "ERR"; ms: number };
 
 
-// Returns an HTTP status. UI pages (direct) are probed on their own port with no-cors:
-// the promise resolves when the server answers and rejects when the port is closed.
+// All services use the same-origin KI proxy so HTTP status is readable.
 async function probe(s: (typeof SERVICES)[number]): Promise<number> {
-  if (s.direct) {
-    await fetch(`${location.protocol}//${location.hostname}:${s.port}${s.url}`, { mode: "no-cors" });
-    return 200;
-  }
-  return (await fetch(s.url)).status;
+  const response = await fetch(s.url, {
+    method: "GET",
+    cache: "no-store"
+  });
+  return response.status;
 }
 export function Monitor() {
   const [st, setSt] = useState<Record<string, S>>({});

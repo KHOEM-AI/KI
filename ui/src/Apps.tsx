@@ -4,17 +4,22 @@ import type { Service } from "./services";
 
 type State = { up: boolean; ms: number };
 
-// Only UI pages that a person can open (direct = has its own port).
-const PAGES: Service[] = SERVICES.filter((s) => s.direct);
+// Only UI pages that a person can open.
+const PAGES: Service[] = SERVICES.filter((s) => s.kind === "ui");
 
-const urlOf = (s: Service) => `${location.protocol}//${location.hostname}:${s.port}${s.url}`;
+// Use the same-origin KI proxy for checking and opening UI pages.
+const urlOf = (s: Service) => s.url;
 
 async function probe(s: Service): Promise<boolean> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 5000);
   try {
-    await fetch(urlOf(s), { mode: "no-cors", signal: ctl.signal });
-    return true;
+    const response = await fetch(s.url, {
+      method: "GET",
+      signal: ctl.signal,
+      cache: "no-store"
+    });
+    return response.status < 500;
   } catch {
     return false;
   } finally {

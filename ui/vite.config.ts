@@ -20,7 +20,9 @@ const headers = token ? { "x-ki-token": token } : {};
 
 // /p/<name>/... -> http://127.0.0.1:<port>/...
 const OTHERS: Record<string, number> = {
-  ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181
+  ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181,
+  "ui-ksv": 5173, "ui-ai": 5175, "ui-3d": 5176, "ui-vth": 5177,
+  "ui-eit": 5178, "ui-cai": 5180, "ui-kei": 5182, "ui-cidc": 5190
 };
 
 // Credentials the services ask for (see data/apis.json: auth, auth_header, env_key). Added here, on the server,

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import KsvLogin from "./KsvLogin";
 import { ROUTES } from "./routes.generated";
-import { PREFIX } from "./services";
+import { PREFIX, SERVICES } from "./services";
 
 type St = { code: number | "ERR"; ms: number; note?: string; off?: boolean };
 type Row = { method: string; path: string; file: string; project: string };
@@ -13,6 +13,35 @@ const METHOD_COLOR: Record<string, string> = {
 
 const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules"] }; // other CAI routes need a login session
 const key = (r: Row) => r.project + " " + r.method + " " + r.path;
+
+type ServiceSt = { code: number | "ERR"; ms: number };
+
+async function probeService(service: (typeof SERVICES)[number]): Promise<ServiceSt> {
+  const started = performance.now();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+
+  try {
+    // All checks use the same-origin KI proxy so the real HTTP status is readable.
+    const response = await fetch(service.url, {
+      method: "GET",
+      signal: controller.signal,
+      cache: "no-store"
+    });
+    return {
+      code: response.status,
+      ms: Math.round(performance.now() - started)
+    };
+  } catch {
+    return {
+      code: "ERR",
+      ms: Math.round(performance.now() - started)
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // sample query values for routes that refuse a bare GET
 const SAMPLE: Record<string, string> = {
   "/api/find": "?q=useChat", "/api/funcs": "?file=src/App.tsx", "/api/read": "?file=src/App.tsx",
@@ -72,6 +101,21 @@ export default function ApiCenter() {
   const [q, setQ] = useState("");
   const [copied, setCopied] = useState("");
   const [st, setSt] = useState<Record<string, St>>({});
+
+  const [serviceSt, setServiceSt] = useState<Record<string, ServiceSt>>({});
+  const [serviceBusy, setServiceBusy] = useState<string[]>([]);
+
+  const checkService = async (service: (typeof SERVICES)[number]) => {
+    setServiceBusy((old) => old.includes(service.name) ? old : [...old, service.name]);
+    const result = await probeService(service);
+    setServiceSt((old) => ({ ...old, [service.name]: result }));
+    setServiceBusy((old) => old.filter((name) => name !== service.name));
+  };
+
+  const checkAllServices = async () => {
+    await Promise.all(SERVICES.map(checkService));
+  };
+
   const [busy, setBusy] = useState(false);
   const [onlyBad, setOnlyBad] = useState(false);
   const ksvToken = useRef(""); // memory only: never stored
@@ -147,6 +191,77 @@ export default function ApiCenter() {
       <a className="apic-back" href="#/">← KI Dashboard</a>
       <h1>API Center</h1>
       <p className="apic-sub">route {rows.length} / {total}</p>
+
+      <section className="pp-card" style={{ marginBottom: 16 }}>
+        <div className="pp-head">
+          <strong>Service Connection · API / UI</strong>
+          <button
+            className="apic-go"
+            disabled={serviceBusy.length > 0}
+            onClick={checkAllServices}
+          >
+            {serviceBusy.length > 0 ? "កំពុងពិនិត្យ..." : "▶ ពិនិត្យទាំងអស់"}
+          </button>
+        </div>
+        <p className="apic-sub" style={{ marginTop: 8 }}>
+          ចុច ▶ នៅសេវាកម្មនីមួយៗ ដើម្បីពិនិត្យការឆ្លើយតប
+        </p>
+        <ul className="apic-list">
+          {SERVICES.map((service) => {
+            const result = serviceSt[service.name];
+            const busy = serviceBusy.includes(service.name);
+
+            let label = "⚪ មិនទាន់ពិនិត្យ";
+            let color = "#94a3b8";
+
+            if (busy) {
+              label = "🟡 កំពុងពិនិត្យ...";
+              color = "#f59e0b";
+            } else if (result) {
+              if (result.code === "ERR") {
+                label = "🔴 មិនអាចភ្ជាប់បាន";
+                color = "#ef4444";
+              } else if (result.code >= 500) {
+                label = `🔴 SERVER ERROR · ${result.code}`;
+                color = "#ef4444";
+              } else if (result.code === 401 || result.code === 403) {
+                label = `🔒 ឆ្លើយតប · ត្រូវការ Login (${result.code})`;
+                color = "#f59e0b";
+              } else if (result.code >= 300 && result.code < 400) {
+                label = `🟡 REDIRECT · HTTP ${result.code}`;
+                color = "#f59e0b";
+              } else if (result.code >= 400) {
+                label = `🟡 SERVER ឆ្លើយតប · HTTP ${result.code}`;
+                color = "#f59e0b";
+              } else {
+                label = `🟢 ភ្ជាប់បាន · HTTP ${result.code}`;
+                color = "#22c55e";
+              }
+            }
+
+            return (
+              <li key={service.name}>
+                <span className="apic-p">
+                  {service.name} :{service.port}
+                  {/(?: UI| web)$/.test(service.name) ? " · UI" : " · API"}
+                </span>
+                <span className="apic-s" style={{ color }}>
+                  {label}
+                  {result ? ` · ${result.ms}ms` : ""}
+                </span>
+                <button
+                  className="apic-go"
+                  disabled={busy}
+                  title={`ពិនិត្យ ${service.name}`}
+                  onClick={() => checkService(service)}
+                >
+                  ▶
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <div className="apic-tools">
         <select value={project} onChange={(e) => setProject(e.target.value)}>
