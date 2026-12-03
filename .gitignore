@@ -19,3 +19,6 @@ state.json
 *.db-wal
 *.db-shm
 KI-backups/
+
+# local backups made by tools
+backups/
