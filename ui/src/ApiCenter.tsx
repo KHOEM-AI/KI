@@ -68,7 +68,7 @@ const ANY_GET: Record<string, string[]> = {
   "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/audio/voices", "/api/v1/audio/sfx",
     "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories", "/api/v1/videos/effects"],
   "EI-T": ["/health", "/v1/functions"],
-  "MI-K": ["/health"]
+  CIDC: PUBLIC_ONLY.CIDC // the same public read-only routes the CIDC filter below allows
 };
 const anySafe = (r: Row) => (ANY_GET[r.project] ?? []).includes(r.path);
 const canCheck = (r: Row) =>
