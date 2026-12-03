@@ -165,7 +165,10 @@ export default function ApiCenter() {
         url += "?path=" + encodeURIComponent(list.datasets?.[0]?.path ?? "");
       }
       const headers: Record<string, string> = {};
-      if (url.startsWith("/p/ksv/") && ksvToken.current) headers.Authorization = "Bearer " + ksvToken.current;
+      if (
+        (url.startsWith("/p/ksv/") || url.startsWith("/p/gw/api/ksv/")) &&
+        ksvToken.current
+      ) headers.Authorization = "Bearer " + ksvToken.current;
       const res = await fetch(url, { headers, signal: ctl.signal });
       v = { code: res.status, ms: Math.round(performance.now() - t0) };
       if (res.status >= 400) v.note = (await res.text()).slice(0, 120);
