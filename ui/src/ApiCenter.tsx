@@ -67,6 +67,8 @@ const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !
 const ANY_GET: Record<string, string[]> = {
   "IQ-AI": ["/api/v1/health", "/api/v1/audio/health", "/api/v1/audio/voices", "/api/v1/audio/sfx",
     "/api/v1/jobs", "/api/v1/media", "/api/v1/projects", "/api/v1/sounds", "/api/v1/sounds/categories", "/api/v1/videos/effects"],
+  // KI: read-only GET lists only. Success shows status and time, never the body.
+  KI: ["/api/healthz", "/gw", "/v1", "/v1/data", "/v1/database", "/v1/database/health", "/v1/files", "/v1/keys", "/v1/system", "/v1/usage"],
   "EI-T": ["/health", "/v1/functions"],
   CIDC: PUBLIC_ONLY.CIDC // the same public read-only routes the CIDC filter below allows
 };
