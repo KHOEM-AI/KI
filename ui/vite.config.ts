@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 // Values from ../.env are read server-side only: never bundled, never committed.
 function readEnv(name: string): string {
@@ -18,6 +20,18 @@ const token = readEnv("KI_API_TOKEN");
 const KI = "http://127.0.0.1:5001";
 const headers = token ? { "x-ki-token": token } : {};
 
+// CIDC keeps its token outside git in ~/.cidc_env (export CIDC_TOKEN=...). Read here, server-side only.
+function readCidcToken(): string {
+  try {
+    const line = readFileSync(join(homedir(), ".cidc_env"), "utf8")
+      .split("\n").map((l) => l.trim().replace(/^export\s+/, ""))
+      .find((l) => l.startsWith("CIDC_TOKEN="));
+    return line ? line.slice("CIDC_TOKEN=".length).trim().replace(/^["']|["']$/g, "") : "";
+  } catch {
+    return "";
+  }
+}
+
 // /p/<name>/... -> http://127.0.0.1:<port>/...
 const OTHERS: Record<string, number> = {
   ai: 8787, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181,
@@ -32,7 +46,8 @@ const bearer = (v: string) => (v ? "Bearer " + v : "");
 const CREDS: Record<string, [string, string]> = {
   ai: ["x-api-key", readEnv("KHOEM_API_KEY")],
   iqai: ["authorization", bearer(readEnv("IQAI_TOKEN"))],
-  gw: ["x-gateway-token", readEnv("KSV_GATEWAY_TOKEN")]
+  gw: ["x-gateway-token", readEnv("KSV_GATEWAY_TOKEN")],
+  cidc: ["authorization", bearer(readCidcToken())]
 };
 const OWN = ["http://localhost:5179", "http://127.0.0.1:5179"];
 const ownGet = (req: { method?: string; headers: Record<string, string | string[] | undefined> }) => {

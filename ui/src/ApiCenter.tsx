@@ -11,7 +11,7 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
-const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules"] }; // other CAI routes need a login session
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules", "/api/cidc/version", "/api/cidc/statistics", "/api/cidc/templates", "/api/cidc/template-sources"] }; // other CAI routes need a login session
 const key = (r: Row) => (r.sourceOnly ? "SOURCE " : "ACTIVE ") + r.project + " " + r.method + " " + r.path;
 
 type ServiceSt = { code: number | "ERR"; ms: number };
