@@ -11,7 +11,7 @@ const METHOD_COLOR: Record<string, string> = {
   DELETE: "#ef4444", PATCH: "#a78bfa", ANY: "#94a3b8"
 };
 
-const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules", "/api/cidc/version", "/api/cidc/statistics", "/api/cidc/templates", "/api/cidc/template-sources"] }; // other CAI routes need a login session
+const PUBLIC_ONLY: Record<string, string[]> = { CAI: ["/health", "/config"], CIDC: ["/api/cidc/health", "/api/cidc/file-formats", "/api/cidc/languages", "/api/cidc/modules", "/api/cidc/version", "/api/cidc/statistics", "/api/cidc/templates", "/api/cidc/template-sources"] }; // other CAI routes need a login session
 const key = (r: Row) => (r.sourceOnly ? "SOURCE " : "ACTIVE ") + r.project + " " + r.method + " " + r.path;
 
 type ServiceSt = { code: number | "ERR"; ms: number };
@@ -78,6 +78,21 @@ const canCheck = (r: Row) =>
   (r.method === "GET" || (r.method === "ANY" && anySafe(r))) &&
   PREFIX[r.project] !== undefined && !/[:*]/.test(r.path) &&
   (!PUBLIC_ONLY[r.project] || PUBLIC_ONLY[r.project].includes(r.path));
+// GET routes with :param -> only by pressing the row button; asks for each value, one read-only GET
+const hasParam = (r: Row) => /:[A-Za-z]/.test(r.path);
+const canAsk = (r: Row) =>
+  !r.sourceOnly && r.method === "GET" && hasParam(r) && !r.path.includes("*") &&
+  PREFIX[r.project] !== undefined && !PUBLIC_ONLY[r.project];
+const fillParams = (path: string): string | null => {
+  let bad = false;
+  const out = path.replace(/:([A-Za-z_][A-Za-z0-9_]*)/g, (_m, name) => {
+    if (bad) return "";
+    const v = window.prompt("ដាក់តម្លៃ " + name + " (សម្រាប់ " + path + ")");
+    if (v === null || v.trim() === "" || v.includes("..")) { bad = true; return ""; }
+    return encodeURIComponent(v.trim());
+  });
+  return bad ? null : out;
+};
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
 
@@ -87,6 +102,8 @@ const tag = (r: Row, s?: St): { text: string; color: string } => {
   if (!s) {
     return canCheck(r)
       ? { text: "⚪ មិនទាន់ពិនិត្យ (ចុច ▶)", color: "#94a3b8" }
+      : canAsk(r)
+      ? { text: "⚪ ចុច ▶ ហើយដាក់តម្លៃ", color: "#94a3b8" }
       : { text: "⚪ មិនតេស្តស្វ័យប្រវត្តិ", color: "#64748b" };
   }
   const c = s.code;
@@ -155,7 +172,13 @@ export default function ApiCenter() {
     } catch { /* ignore */ }
   };
 
-  const check = async (r: Row) => {
+  const check = async (r0: Row) => {
+    let r = r0;
+    if (hasParam(r0)) {
+      const p = fillParams(r0.path);
+      if (p === null) return;
+      r = { ...r0, path: p };
+    }
     const t0 = performance.now();
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), isSlow(r) ? 240000 : 90000); // code/health runs tsc: slow on a phone
@@ -179,7 +202,7 @@ export default function ApiCenter() {
       v = { code: "ERR", ms: Math.round(performance.now() - t0), note: String(e).slice(0, 120) };
     }
     clearTimeout(timer);
-    setSt((s) => ({ ...s, [key(r)]: v }));
+    setSt((s) => ({ ...s, [key(r0)]: v }));
   };
 
   const checkAll = async () => {
@@ -320,7 +343,7 @@ export default function ApiCenter() {
               <span className="apic-p">{r.path}</span>
               <span className="apic-s" style={{ color: tag(r, s).color }}>{tag(r, s).text}</span>
               <span className="apic-t">{copied && copied === r.path ? "copied" : r.project}</span>
-              {canCheck(r) && (
+              {(canCheck(r) || canAsk(r)) && (
                 <button className="apic-go" onClick={(e) => { e.stopPropagation(); check(r); }}>▶</button>
               )}
             </li>
