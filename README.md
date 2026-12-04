@@ -38,3 +38,6 @@ Token ទុកក្នុង `~/.cidc_env` (មិន push)។ Repo៖ https:/
 
 ## ផែនទីម៉ូឌុល (Module map)
 ម៉ូឌុលទាំងអស់របស់ KHOEM-AI (KI, AI, IQ-AI, KSV, KEI, CAI ...) សូមមើល `docs/MODULES.md`។
+
+## របៀបពិនិត្យ (Verify)
+របៀបពិនិត្យ repo នីមួយៗ និងចំនួន test ដែលបានរត់ សូមមើល `docs/VERIFY.md`។
