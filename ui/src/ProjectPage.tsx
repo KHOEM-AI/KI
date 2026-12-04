@@ -9,7 +9,9 @@ type Proj = { about: string; ui?: number; groups: Group[] };
 type Res = { code: number | "ERR"; ms: number; data?: unknown; text: string };
 
 const s = (title: string, path: string, lazy?: boolean): Sec => ({ title, path, lazy });
-export const PROJECTS = ["KI", "AI", "IQ-AI", "KHOEM_AI", "KSV", "EI-T", "CIDC", "CAI"];
+export const PROJECTS = ["KI", "AI", "IQ-AI", "KHOEM_AI", "KSV", "EI-T", "CIDC", "CAI", "MI-K", "VTH"];
+// MI-K creative server (:8788, started by hand) and VTH (no API of its own: it reads KI /v1/files)
+const PFX: Record<string, string> = { ...PREFIX, "MI-K": "/p/mik", VTH: "" };
 
 // Read-only GET pages only. Slow ones (tsc, full scans) are "lazy": they run when you press Run.
 const CONFIG: Record<string, Proj> = {
@@ -59,6 +61,8 @@ const CONFIG: Record<string, Proj> = {
     ui: 5190,
     groups: [{ name: "Code data", items: [s("Health", "/api/cidc/health"), s("Info", "/api/cidc"), s("File formats", "/api/cidc/file-formats"), s("Languages", "/api/cidc/languages"), s("Modules", "/api/cidc/modules")] }]
   },
+  "MI-K": { about: "MI-K VISION 3D :5176 — ស្ទូឌីយោ 3D · creative server :8788 (បើកដោយដៃ៖ npm run creative:server)", ui: 5176, groups: [{ name: "Creative server", items: [s("Health", "/health")] }] },
+  VTH: { about: "VTH vault :5177 — គ្មាន API ផ្ទាល់ខ្លួន ទិន្នន័យមកពី KI /v1/files", ui: 5177, groups: [{ name: "Files (KI)", items: [s("Files", "/v1/files"), s("Database health", "/v1/database/health")] }] },
   CAI: { about: "CAI share :5181", ui: 5180, groups: [{ name: "Service", items: [s("Health", "/health"), s("Config", "/config")] }] }
 };
 
@@ -134,7 +138,7 @@ function Card({ project, sec, token, tick }: { project: string; sec: Sec; token:
     try {
       const headers: Record<string, string> = { Accept: "application/json" };
       if (project === "KSV" && token) headers.Authorization = "Bearer " + token;
-      const r = await fetch(PREFIX[project] + sec.path, { headers, signal: ctl.signal });
+      const r = await fetch(PFX[project] + sec.path, { headers, signal: ctl.signal });
       const text = await r.text();
       let data: unknown;
       try { data = JSON.parse(text); } catch { data = undefined; }
