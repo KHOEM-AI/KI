@@ -17,10 +17,11 @@
 | **KEI** | Khmer Editor & Input (ក្តារចុចខ្មែរ + editor, React Native/Expo)។ តួនាទីគ្រោង៖ ការពារប្រព័ន្ធ | web `5182` |
 | **EI-T** | គណិតវិទ្យាត្រឹមត្រូវ (+ EI-T web ម៉ាស៊ីនគិតលេខ) | API `3100` · web `5178` |
 | **CAI** | ស្គេនរូបថត រាប់ចំនួន និងទីតាំង | scan `5180` · share `5181` |
-| **MI-K-VISION-3D** | ស្ទូឌីយោ 3D (+ MI-K creative រត់ដោយដៃ) | `5176` · creative `8788` |
+| **MI-K-VISION-3D** (repo `KHOEM-AI/MI-K`) | ស្ទូឌីយោ 3D (+ MI-K creative រត់ដោយដៃ) | `5176` · creative `8788` |
 | **VTH** | Vault វិញ្ញាបនបត្រ + ទំព័រ Storage តាម KI `/v1/files` | `5177` |
 | **CIDC** (Central-Intelligence-Data-Core) | ទិន្នន័យកូដ/ភាសាកណ្តាល · ប្រព័ន្ធការពារឯកសារ | API `8800` · UI `5190` |
 | **phone torch / bridge** | សេវាទូរស័ព្ទ | torch `9300` · bridge `9301` |
+| **FerretDB** | មូលដ្ឋានទិន្នន័យ (ចាប់ផ្ដើមដោយ `ai`) | `27017` · debug `8088` |
 
 ចំណាំឈ្មោះដូចគ្នា៖ `KSV/khoem-now` ជា KSV API ហើយ `KEI/khoem-now` ជា App KEI។ ទាំងពីរខុសពី repo `khoem-now` (ពណ៌ និងអំពូល)។
 
