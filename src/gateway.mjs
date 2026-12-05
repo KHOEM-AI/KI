@@ -22,12 +22,13 @@ export const SERVICES = {
   iqai: {
     api: "iqai-media", maxBody: 60 * MB, timeoutMs: 600_000,
     allow: [
-      ["GET", "/health"],
+      ["GET", "/health"], ["GET", "/capabilities"],
+      ["POST", "/emotion/*"], ["POST", "/images/*"],
       ["GET", "/audio/*"], ["POST", "/audio/*"],
       ["GET", "/videos/*"], ["POST", "/videos/*"],
-      ["GET", "/media"], ["POST", "/media"], ["GET", "/media/*"],
+      ["GET", "/media"], ["POST", "/media"], ["GET", "/media/*"], ["DELETE", "/media/*"],
       ["GET", "/jobs"], ["POST", "/jobs"], ["GET", "/jobs/*"], ["DELETE", "/jobs/*"],
-      ["GET", "/sounds"], ["GET", "/sounds/*"], ["POST", "/sounds/upload"],
+      ["GET", "/sounds"], ["GET", "/sounds/*"], ["POST", "/sounds/upload"], ["PATCH", "/sounds/*"],
       ["GET", "/projects"], ["POST", "/projects"], ["GET", "/projects/*"], ["PUT", "/projects/*"], ["DELETE", "/projects/*"],
     ],
   },
