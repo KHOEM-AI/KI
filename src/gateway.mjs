@@ -26,6 +26,8 @@ export const SERVICES = {
       ["GET", "/audio/*"], ["POST", "/audio/*"],
       ["GET", "/videos/*"], ["POST", "/videos/*"],
       ["GET", "/media"], ["POST", "/media"], ["GET", "/media/*"],
+      ["GET", "/jobs"], ["POST", "/jobs"], ["GET", "/jobs/*"], ["DELETE", "/jobs/*"],
+      ["GET", "/sounds"], ["GET", "/sounds/*"], ["POST", "/sounds/upload"],
       ["GET", "/projects"], ["POST", "/projects"], ["GET", "/projects/*"], ["PUT", "/projects/*"], ["DELETE", "/projects/*"],
     ],
   },
@@ -47,7 +49,7 @@ export const SERVICES = {
   },
 };
 
-const PASS_REQ = ["content-type", "content-length", "accept", "accept-language", "range"];
+const PASS_REQ = ["content-type", "content-length", "accept", "accept-language", "range", "x-filename", "x-category", "x-tags", "x-source", "x-license"];
 const PASS_RES = ["content-type", "content-length", "content-range", "accept-ranges", "content-disposition", "cache-control", "x-applied"];
 
 const loadApis = () => JSON.parse(readFileSync(APIS_FILE, "utf8")).apis ?? [];
