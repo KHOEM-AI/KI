@@ -7,7 +7,7 @@
 
 | Repo | ថត | ពាក្យបញ្ជា | បានឃើញ |
 |---|---|---|---|
-| KI | `~/KI` | `npm run verify` | validate OK · 107 ជាប់ |
+| KI | `~/KI` | `npm run verify` | validate OK · 109 ជាប់ |
 | KI UI | `~/KI/ui` | `npm ci && npm run build` | build ជោគជ័យ · 0 vulnerabilities |
 | IQ-AI | `~/IQ-AI` | `npm test` | 277 ជាប់ · 52 រំលង (native C++ មិនទាន់ build) |
 | IQ-AI (native) | `~/IQ-AI` | `npm run test:native` | 108 ជាប់ · 0 រំលង (ត្រូវការ `cmake clang make`) |
@@ -16,11 +16,11 @@
 | MI-K-VISION-3D | `~/MI-K-VISION-3D` | `npm test` | 273 ជាប់ |
 | khoem-now | `~/khoem-now` | `npm test` | ✅ ឯកសារទិន្នន័យទាំងអស់ |
 | KHOEM_AI | `~/KHOEM_AI/KHOEM_AI/localization` | `npm test` (ឬ `npm run verify`) | 75 ជាប់ |
-| KSV | `~/KSV` | `npm test` | មិនទាន់បានរត់ |
-| CIDC | `~/CIDC` | `npm test` (= `validate.js`) | មិនទាន់បានរត់ |
-| AI | `~/ai-project/AI` | មិនទាន់ពិនិត្យ | មិនទាន់បានរត់ |
-| VTH | `~/VTH` | មិនទាន់ពិនិត្យ | មិនទាន់បានរត់ |
-| KEI | `~/KEI` | មិនទាន់ពិនិត្យ | មិនទាន់បានរត់ |
+| KSV | `~/KSV/khoem-now` · `~/KSV/gateway` | `npm run test:adapters` `test:catalog` `test:panel` `test:aggregates` · `npm test` (gateway) | khoem-now 27 ជាប់ (6+9+7+5) · gateway 25 ជាប់ |
+| CIDC | `~/CIDC` | `npm test` (= `validate.js`) | OK · 87 templates · 3 warning (ធម្មតា) |
+| AI | `~/ai-project/AI` | `npm run typecheck` · `npm test` | typecheck ស្អាត · 628 ជាប់ (86 ឯកសារ) · រត់លើកូដដែលមិនទាន់ commit 5 ឯកសារ |
+| VTH | `~/VTH/khoem-now` | `npm run build` | ❌ បរាជ័យ: រកមិនឃើញ `public/videos/Screenrecording_20261129_183201.mp4` (គ្មាន test) |
+| KEI | `~/KEI/khoem-now` | `npm run typecheck` | ស្អាត (គ្មាន test) |
 
 ## ពិនិត្យស្ថានភាព git គ្រប់ repo ក្នុងពេលតែមួយ
 
