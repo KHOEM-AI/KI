@@ -19,7 +19,7 @@
 | KSV | `~/KSV/khoem-now` · `~/KSV/gateway` | `npm run test:adapters` `test:catalog` `test:panel` `test:aggregates` · `npm test` (gateway) | khoem-now 27 ជាប់ (6+9+7+5) · gateway 25 ជាប់ |
 | CIDC | `~/CIDC` | `npm test` (= `validate.js`) | OK · 87 templates · 3 warning (ធម្មតា) |
 | AI | `~/ai-project/AI` | `npm run typecheck` · `npm test` | typecheck ស្អាត · 628 ជាប់ (86 ឯកសារ) · រត់លើកូដដែលមិនទាន់ commit 5 ឯកសារ |
-| VTH | `~/VTH/khoem-now` | `npm run build` | ❌ បរាជ័យ: រកមិនឃើញ `public/videos/Screenrecording_20261129_183201.mp4` (គ្មាន test) |
+| VTH | `~/VTH/khoem-now` | `npm run build` | build ជោគជ័យ · 32 modules (គ្មាន test) |
 | KEI | `~/KEI/khoem-now` | `npm run typecheck` | ស្អាត (គ្មាន test) |
 
 ## ពិនិត្យស្ថានភាព git គ្រប់ repo ក្នុងពេលតែមួយ
@@ -68,6 +68,7 @@ git switch main && git pull origin main
 ## ចំណាំ
 
 - IQ-AI: test 52 ត្រូវបានរំលងពេលគ្មាន native binary។ នេះមិនមែនកំហុសទេ ព្រោះមាន JavaScript fallback។
+- VTH: `public/videos/` មានតែ symlink ទៅ Downloads/DCIM។ បើវីដេអូត្រូវបានលុប symlink ខូច ហើយ `vite build` រលំ (ENOENT)។ ដោះស្រាយ៖ `find public -xtype l -print` មើលបញ្ជី រួច `find public -xtype l -delete` (លុបតែ symlink ខូច មិនប៉ះវីដេអូពិត)។
 - KHOEM_AI ជា monorepo៖ `package.json` នៅ `KHOEM_AI/localization/` មិនមែននៅ root ទេ។
 - MI-K-VISION-3D (repo `KHOEM-AI/MI-K`) ប្រវត្តិចាស់ត្រូវបានរក្សាទុកក្នុង tag `archive/main-old`។
 - កែ `MODULES.md` និង `VERIFY.md` នៅ KI មុន រួចចម្លងទៅ AI និង IQ-AI បើចាំបាច់។
