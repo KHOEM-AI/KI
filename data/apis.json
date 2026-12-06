@@ -308,7 +308,7 @@
       "health": "/health",
       "auth": "none",
       "env_key": "",
-      "enabled": false,
+      "enabled": true,
       "repo": "KHOEM-AI/MI-K-VISION-3D",
       "note": "server/creative.mjs, started by hand (npm run creative:server in ~/MI-K-VISION-3D), not by ai, so disabled here to avoid false alarms. POST /api/creative/2d and /glb call Hugging Face with HF_TOKEN or I23D_URL; /world is local. Read from source on 2026-11-28: it listens without a host (all interfaces), has CORS * and no auth; reach it only through the MI-K Vite proxy",
       "status_seen": 200,

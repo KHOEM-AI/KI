@@ -48,6 +48,12 @@ export const SERVICES = {
     api: "khoem-ai-api", maxBody: MB, timeoutMs: 15_000,
     allow: [["GET", "/health"], ["GET", "/api/languages"], ["GET", "/api/locales"], ["GET", "/api/coverage"], ["POST", "/api/translate"]],
   },
+  // MI-K creative server (:8788): only the local world generator and its generated files.
+  // /api/creative/2d and /glb are NOT forwarded: they call Hugging Face (external) and KI uses own services only.
+  mikc: {
+    api: "mik-creative", maxBody: 64 * 1024, timeoutMs: 15_000,
+    allow: [["GET", "/health"], ["POST", "/api/creative/world"], ["GET", "/creative-out/*"]],
+  },
 };
 
 const PASS_REQ = ["content-type", "content-length", "accept", "accept-language", "range", "x-filename", "x-category", "x-tags", "x-source", "x-license"];

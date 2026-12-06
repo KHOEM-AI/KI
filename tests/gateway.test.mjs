@@ -91,7 +91,8 @@ test("lists services and never shows secrets", async () => {
   const text = await r.text();
   assert.ok(!text.includes("secret-"));
   const list = JSON.parse(text).services;
-  assert.equal(list.length, 6);
+  assert.equal(list.length, 7);
+  assert.ok(list.find((s) => s.service === "mikc"), "mikc is listed");
   assert.equal(list.find((s) => s.service === "cidc").ready, true);
   assert.equal(list.find((s) => s.service === "ksv").ready, true);
   assert.match(list.find((s) => s.service === "lang").problem, /LANG_KEY/);
