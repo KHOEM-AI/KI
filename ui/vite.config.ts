@@ -18,7 +18,6 @@ function readEnv(name: string): string {
 
 const token = readEnv("KI_API_TOKEN");
 const KI = "http://127.0.0.1:5001";
-const headers = token ? { "x-ki-token": token } : {};
 
 // CIDC keeps its token outside git in ~/.cidc_env (export CIDC_TOKEN=...). Read here, server-side only.
 function readCidcToken(): string {
@@ -57,10 +56,15 @@ const ownGet = (req: { method?: string; headers: Record<string, string | string[
     (origin === undefined || OWN.includes(String(origin)));
 };
 
+// The KI token is added only to a GET that comes from this page itself.
+// Another web page, and every POST/PUT/DELETE, gets no token and KI answers 401.
+const withKiToken = (px: any) =>
+  px.on("proxyReq", (pr: any, req: any) => { if (token && ownGet(req)) pr.setHeader("x-ki-token", token); });
+
 const proxy: Record<string, any> = {
-  "/api": { target: KI, changeOrigin: true, headers },
-  "/v1": { target: KI, changeOrigin: true, headers },
-  "/gw": { target: KI, changeOrigin: true, headers }
+  "/api": { target: KI, changeOrigin: true, configure: withKiToken },
+  "/v1": { target: KI, changeOrigin: true, configure: withKiToken },
+  "/gw": { target: KI, changeOrigin: true, configure: withKiToken }
 };
 for (const [k, port] of Object.entries(OTHERS)) {
   const cred = CREDS[k];
