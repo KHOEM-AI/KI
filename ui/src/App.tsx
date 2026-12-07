@@ -52,9 +52,9 @@ export default function App() {
 
   const items = [
     { name: "API Health", icon: Activity, value: status.toUpperCase() },
-    { name: "Colors", icon: Layers3, value: data.colors ? "Connected" : "—" },
-    { name: "Scans", icon: ShieldCheck, value: data.scans ? "Connected" : "—" },
-    { name: "Registry", icon: Database, value: data.registry ? "Connected" : "—" }
+    { name: "Colors", icon: Layers3, value: data.colors === "Unavailable" ? "Unavailable" : data.colors !== undefined ? "Connected" : "—" },
+    { name: "Scans", icon: ShieldCheck, value: data.scans === "Unavailable" ? "Unavailable" : data.scans !== undefined ? "Connected" : "—" },
+    { name: "Registry", icon: Database, value: data.registry === "Unavailable" ? "Unavailable" : data.registry !== undefined ? "Connected" : "—" }
   ];
 
   return (

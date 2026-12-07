@@ -34,7 +34,7 @@ function readCidcToken(): string {
 
 // /p/<name>/... -> http://127.0.0.1:<port>/...
 const OTHERS: Record<string, number> = {
-  ai: 8787, mik: 8788, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181,
+  ai: 8787, mik: 8788, iqai: 8799, khoem: 8790, cidc: 8800, eit: 3100, ksv: 3000, gw: 4000, cai: 5181, db: 8088,
   "ui-ksv": 5173, "ui-ai": 5175, "ui-3d": 5176, "ui-vth": 5177,
   "ui-eit": 5178, "ui-cai": 5180, "ui-kei": 5182, "ui-cidc": 5190
 };
