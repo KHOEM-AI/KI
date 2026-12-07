@@ -22,6 +22,7 @@ export const SERVICES: Service[] = [
   { name: "KSV API", port: 3000, url: "/p/ksv/api/health" },
   { name: "CAI share", port: 5181, url: "/p/cai/health" },
   { name: "KSV gateway", port: 4000, url: "/p/gw/api" },
+  { name: "MI-K creative", port: 8788, url: "/p/mik/health" },
   { name: "KI UI", port: 5179, url: "/" },
   { name: "FerretDB", port: 8088, url: "/p/db/debug/readyz" },
   { name: "KSV UI", port: 5173, url: "/p/ui-ksv/", kind: "ui" },

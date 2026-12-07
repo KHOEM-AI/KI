@@ -9,7 +9,7 @@ type Proj = { about: string; ui?: number; groups: Group[] };
 type Res = { code: number | "ERR"; ms: number; data?: unknown; text: string };
 
 const s = (title: string, path: string, lazy?: boolean): Sec => ({ title, path, lazy });
-export const PROJECTS = ["KI", "AI", "IQ-AI", "KHOEM_AI", "KSV", "EI-T", "CIDC", "CAI", "MI-K", "VTH"];
+export const PROJECTS = ["KI", "AI", "IQ-AI", "KHOEM_AI", "KSV", "EI-T", "CIDC", "CAI", "MI-K", "VTH", "KEI"];
 // MI-K creative server (:8788, started by hand) and VTH (no API of its own: it reads KI /v1/files)
 const PFX: Record<string, string> = { ...PREFIX, "MI-K": "/p/mik", VTH: "" };
 
@@ -62,6 +62,7 @@ const CONFIG: Record<string, Proj> = {
     groups: [{ name: "Code data", items: [s("Health", "/api/cidc/health"), s("Info", "/api/cidc"), s("File formats", "/api/cidc/file-formats"), s("Languages", "/api/cidc/languages"), s("Modules", "/api/cidc/modules")] }]
   },
   "MI-K": { about: "MI-K VISION 3D :5176 — ស្ទូឌីយោ 3D · creative server :8788 (បើកដោយដៃ៖ npm run creative:server)", ui: 5176, groups: [{ name: "Creative server", items: [s("Health", "/health")] }] },
+  KEI: { about: "KEI web :5182 — Khmer Editor & Input (Expo web) គ្មាន API ផ្ទាល់ខ្លួន", ui: 5182, groups: [] },
   VTH: { about: "VTH vault :5177 — គ្មាន API ផ្ទាល់ខ្លួន ទិន្នន័យមកពី KI /v1/files", ui: 5177, groups: [{ name: "Files (KI)", items: [s("Files", "/v1/files"), s("Database health", "/v1/database/health")] }] },
   CAI: { about: "CAI share :5181", ui: 5180, groups: [{ name: "Service", items: [s("Health", "/health"), s("Config", "/config")] }] }
 };
@@ -190,7 +191,7 @@ export default function ProjectPage({ project }: { project: string }) {
         {cfg.groups.map((x, i) => <button key={x.name} className={"pp-pill" + (i === gi ? " on" : "")} onClick={() => setGi(i)}>{x.name} ({x.items.length})</button>)}
         <button className="pp-pill" onClick={() => setTick((t) => t + 1)}>↻ Refresh all</button>
       </nav>
-      {g.items.map((sec) => <Card key={project + g.name + sec.path} project={project} sec={sec} token={token} tick={tick} />)}
+      {g ? g.items.map((sec) => <Card key={project + g.name + sec.path} project={project} sec={sec} token={token} tick={tick} />) : <p className="apic-sub">គ្មាន API សម្រាប់ពិនិត្យ មានតែ UI (ចុចតំណខាងលើ)</p>}
     </div>
   );
 }
