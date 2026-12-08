@@ -109,6 +109,7 @@ const tag = (r: Row, s?: St): { text: string; color: string } => {
   const c = s.code;
   if (s.off) return { text: `⏸ មិនទាន់ភ្ជាប់ · ${c}`, color: "#f59e0b" };
   if (c === "ERR") return { text: "🔴 មិនទាន់ភ្ជាប់ (គ្មានចម្លើយ)", color: "#ef4444" };
+  if (c === 502) return { text: `⚫ សេវាមិនរត់ (offline) · ${s.ms}ms`, color: "#ef4444" };
   if (c >= 500) return { text: `❌ បរាជ័យ · ${c} · ${s.ms}ms`, color: "#ef4444" };
   if (c === 401 || c === 403) return { text: `🔒 ត្រូវការ login · ${c}`, color: "#38bdf8" };
   if (c >= 400) return { text: `⚠️ ${c} · ${s.ms}ms`, color: "#f59e0b" };
@@ -261,6 +262,9 @@ export default function ApiCenter() {
             } else if (result) {
               if (result.code === "ERR") {
                 label = "🔴 មិនអាចភ្ជាប់បាន";
+                color = "#ef4444";
+              } else if (result.code === 502) {
+                label = "⚫ សេវាមិនរត់ (offline) · 502";
                 color = "#ef4444";
               } else if (result.code >= 500) {
                 label = `🔴 SERVER ERROR · ${result.code}`;

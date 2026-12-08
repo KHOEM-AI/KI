@@ -78,6 +78,18 @@ for (const [k, port] of Object.entries(OTHERS)) {
   };
 }
 
+// A service that is not running: answer 502 {offline:true} instead of a bare 500
+for (const k of Object.keys(OTHERS)) {
+  const p = proxy[`/p/${k}`];
+  const prev = p.configure;
+  p.configure = (px: any, o: any) => {
+    if (prev) prev(px, o);
+    px.on("error", (_e: any, _q: any, res: any) => {
+      try { res.writeHead(502, { "content-type": "application/json" }); res.end('{"offline":true}'); } catch { /* ignore */ }
+    });
+  };
+}
+
 export default defineConfig({
   plugins: [react()],
   server: { host: "127.0.0.1", port: 5179, strictPort: true, proxy }
