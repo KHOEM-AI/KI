@@ -3,7 +3,7 @@ import KsvLogin from "./KsvLogin";
 import { ROUTES, SOURCE_ONLY_ROUTES } from "./routes.generated";
 import { PREFIX, SERVICES } from "./services";
 
-type St = { code: number | "ERR"; ms: number; note?: string; off?: boolean };
+type St = { code: number | "ERR"; ms: number; note?: string; off?: boolean; exists?: boolean };
 type Row = { method: string; path: string; file: string; project: string; sourceOnly?: boolean };
 
 const METHOD_COLOR: Record<string, string> = {
@@ -61,7 +61,7 @@ const unmounted = (r: Row) => r.project === "KSV" &&
 // these run tsc or a full scan: check them one at a time, last, with a long wait
 const SLOW = new Set(["/api/code/health", "/api/code/findings", "/api/integrity"]);
 const isSlow = (r: Row) => r.project === "AI" && SLOW.has(r.path);
-const bad = (v: St) => !v.off && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
+const bad = (v: St) => !v.off && !v.exists && (v.code === "ERR" || (v.code >= 400 && v.code !== 401 && v.code !== 403));
 // Some servers list every route as ANY (they match paths by hand), so the method is unknown.
 // Only paths named here are checked with GET (read-only lists). Any other ANY route is never fetched.
 const ANY_GET: Record<string, string[]> = {
@@ -93,6 +93,8 @@ const fillParams = (path: string): string | null => {
   });
   return bad ? null : out;
 };
+// auto sample values for :param routes (read-only GET, nothing is changed)
+const fillAuto = (path: string) => path.replace(/:([A-Za-z_][A-Za-z0-9_]*)/g, (_m, n) => (/id$/i.test(n) ? "1" : "test"));
 const badge = (c: number | "ERR") =>
   c === "ERR" || c >= 500 ? "#ef4444" : c === 401 || c === 403 ? "#38bdf8" : c >= 400 ? "#f59e0b" : "#22c55e";
 
@@ -104,9 +106,10 @@ const tag = (r: Row, s?: St): { text: string; color: string } => {
       ? { text: "⚪ មិនទាន់ពិនិត្យ (ចុច ▶)", color: "#94a3b8" }
       : canAsk(r)
       ? { text: "⚪ ចុច ▶ ហើយដាក់តម្លៃ", color: "#94a3b8" }
-      : { text: "⚪ មិនតេស្តស្វ័យប្រវត្តិ", color: "#64748b" };
+      : { text: (r.method === "GET" || r.method === "ANY" ? "⚪ មិនតេស្តស្វ័យប្រវត្តិ" : "🛡 មិនរត់ដោយចេតនា (" + r.method + " ប្តូរទិន្នន័យ)"), color: "#64748b" };
   }
   const c = s.code;
+  if (s.exists) return { text: `✅ route មាន · ${c} (គ្មានទិន្នន័យគំរូ) · ${s.ms}ms`, color: "#22c55e" };
   if (s.off) return { text: `⏸ មិនទាន់ភ្ជាប់ · ${c}`, color: "#f59e0b" };
   if (c === "ERR") return { text: "🔴 មិនទាន់ភ្ជាប់ (គ្មានចម្លើយ)", color: "#ef4444" };
   if (c === 502) return { text: `⚫ សេវាមិនរត់ (offline) · ${s.ms}ms`, color: "#ef4444" };
@@ -173,10 +176,10 @@ export default function ApiCenter() {
     } catch { /* ignore */ }
   };
 
-  const check = async (r0: Row) => {
+  const check = async (r0: Row, auto = false) => {
     let r = r0;
     if (hasParam(r0)) {
-      const p = fillParams(r0.path);
+      const p = auto ? fillAuto(r0.path) : fillParams(r0.path);
       if (p === null) return;
       r = { ...r0, path: p };
     }
@@ -199,6 +202,7 @@ export default function ApiCenter() {
       v = { code: res.status, ms: Math.round(performance.now() - t0) };
       if (res.status >= 400) v.note = (await res.text()).slice(0, 120);
       v.off = res.status === 404 && unmounted(r);
+      if (hasParam(r0) && !v.off && [400, 404, 422].includes(res.status) && !/Cannot (GET|POST)/i.test(v.note ?? "")) v.exists = true;
     } catch (e) {
       v = { code: "ERR", ms: Math.round(performance.now() - t0), note: String(e).slice(0, 120) };
     }
@@ -207,21 +211,21 @@ export default function ApiCenter() {
   };
 
   const checkAll = async () => {
-    const todo = rows.filter(canCheck).slice(0, 600);
+    const todo = rows.filter((r) => canCheck(r) || canAsk(r)).slice(0, 600);
     let i = 0;
     setBusy(true);
     const fast = todo.filter((r) => !isSlow(r));
-    const worker = async () => { while (i < fast.length) await check(fast[i++]); };
+    const worker = async () => { while (i < fast.length) await check(fast[i++], true); };
     await Promise.all([worker(), worker(), worker(), worker()]);
-    for (const r of todo.filter(isSlow)) await check(r);
+    for (const r of todo.filter(isSlow)) await check(r, true);
     setBusy(false);
   };
 
   const vals = Object.values(st);
-  const okN = vals.filter((v) => v.code !== "ERR" && v.code < 400).length;
+  const okN = vals.filter((v) => v.exists || (v.code !== "ERR" && v.code < 400)).length;
   const lockN = vals.filter((v) => v.code === 401 || v.code === 403).length;
   const offN = vals.filter((v) => v.off).length;
-  const warnN = vals.filter((v) => !v.off && v.code !== "ERR" && v.code >= 400 && v.code < 500).length - lockN;
+  const warnN = vals.filter((v) => !v.off && !v.exists && v.code !== "ERR" && v.code >= 400 && v.code < 500).length - lockN;
   const badN = vals.filter((v) => v.code === "ERR" || v.code >= 500).length;
 
   const shown = onlyBad ? rows.filter((r) => st[key(r)] && bad(st[key(r)])) : rows;
