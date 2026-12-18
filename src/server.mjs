@@ -9,6 +9,7 @@ import { makeAccessLog } from "./accesslog.mjs";
 import { fileURLToPath } from "node:url";
 import { handleGateway } from "./gateway.mjs";
 import { handleV1 } from "./v1.mjs";
+import { createLocationStore, createLocationHandler } from "./location.mjs";
 import { authorizeKey } from "./keys.mjs";
 import { makeStore } from "./db.mjs";
 import { handleNotify } from "./notify.mjs";
@@ -32,6 +33,7 @@ const MAX_BODY = 8 * 1024 * 1024;
 
 const colors = makeStore("colors"); // all KI data lives in one place: see src/db.mjs
 const scans = makeStore("scans");
+const handleLocation = createLocationHandler({ store: createLocationStore(makeStore("locations")) });
 
 const send = (res, code, obj) => {
   res.writeHead(code, {
@@ -108,6 +110,7 @@ http.createServer(async (req, res) => {
     req.kiKey = k.rec;
   }
   if (handleGateway(req, res, send, { tokenSet: Boolean(TOKEN) })) return; // /gw/<service>/...
+  if (handleLocation(req, res, send)) return; // /v1/location (before handleV1)
   if (handleV1(req, res, send, { tokenSet: Boolean(TOKEN), gateway: handleGateway })) return; // /v1/...
   if (handleNotify(req, res, send) || handleStatus(req, res, send)) return; // /api/notify, /api/notifications, /api/status
   const h = routes[`${req.method} ${path}`];
