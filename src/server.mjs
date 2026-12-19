@@ -9,6 +9,7 @@ import { makeAccessLog } from "./accesslog.mjs";
 import { fileURLToPath } from "node:url";
 import { handleGateway } from "./gateway.mjs";
 import { handleV1 } from "./v1.mjs";
+import * as geo from "./geo.mjs";
 import { createLocationStore, createLocationHandler } from "./location.mjs";
 import { authorizeKey } from "./keys.mjs";
 import { makeStore } from "./db.mjs";
@@ -80,6 +81,16 @@ const routes = {
   },
   "POST /api/scan": async (_req, res) => send(res, 501, { error: "AI vision not configured in KI yet" }),
 };
+
+// Geo helpers (src/geo.mjs): address -> coordinates, short Google Maps link -> coordinates.
+const geoQuery = (req) => new URL(req.url ?? "/", "http://x").searchParams;
+const geoRoute = (run) => async (req, res) => {
+  if (!geo.allow("ki")) return send(res, 429, { error: "too many requests" });
+  try { send(res, 200, await run(geoQuery(req))); }
+  catch { send(res, 502, { error: "lookup failed" }); }
+};
+routes["GET /api/geocode"] = geoRoute((q) => { const k = String(q.get("q") || "").trim(); return geo.cached("g:" + k.toLowerCase(), () => geo.forward(k)); });
+routes["GET /api/resolve"] = geoRoute((q) => { const k = String(q.get("u") || ""); return geo.cached("r:" + k, () => geo.resolveShort(k)); });
 
 // Read-only registry: serves only the files listed in data/index.json (fixed route names, never a path from the URL; local/ is never exposed).
 const REGISTRY_DIR = new URL("../data/", import.meta.url);
