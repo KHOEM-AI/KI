@@ -161,6 +161,8 @@
         "/api/colors",
         "/api/scans",
         "/api/scan",
+        "/api/geocode",
+        "/api/resolve",
         "/api/registry",
         "/api/notify",
         "/api/notifications",
