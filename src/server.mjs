@@ -1,5 +1,5 @@
 // KI API (:5001) - plain Node, no dependencies.
-// Routes: GET /api/healthz | GET,POST /api/colors | GET,POST /api/scans | POST /api/scan (AI vision: not configured)
+// Routes: GET /api/healthz | GET,POST /api/colors | GET,POST /api/scans | POST /api/scan (AI vision: needs ANTHROPIC_API_KEY)
 // Versioned API: /v1/... (see src/v1.mjs)
 // Registry (read-only): GET /api/registry | GET /api/registry/<file name from data/index.json, without .json>
 import http from "node:http";
@@ -16,6 +16,7 @@ import { makeStore } from "./db.mjs";
 import { handleNotify } from "./notify.mjs";
 import { handleStatus } from "./status.mjs";
 import { startWatcher } from "./watch.mjs";
+import { scanRoute } from "./vision.mjs";
 
 // Optional token: KI_API_TOKEN in ~/KI/.env (override file with KI_ENV_FILE). If set, every route except GET /api/healthz needs header x-ki-token.
 const ENV_FILE = process.env.KI_ENV_FILE ?? fileURLToPath(new URL("../.env", import.meta.url));
@@ -79,7 +80,7 @@ const routes = {
     const item = { id: s.id, time: s.time ?? null, name: s.name ?? null, gps: s.gps ?? null, counts: s.counts };
     send(res, 200, { ok: true, count: upsert(scans, item, 500) });
   },
-  "POST /api/scan": async (_req, res) => send(res, 501, { error: "AI vision not configured in KI yet" }),
+  "POST /api/scan": (req, res) => scanRoute(req, res, send),
 };
 
 // Geo helpers (src/geo.mjs): address -> coordinates, short Google Maps link -> coordinates.

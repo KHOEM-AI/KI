@@ -96,8 +96,8 @@ test("body over 8 MB is rejected", async () => {
   assert.equal(status, 413);
 });
 
-test("POST /api/scan is 501", async () => {
-  assert.equal((await req("POST", "/api/scan", {})).status, 501);
+test("POST /api/scan is a real route now (bad request is 400)", async () => {
+  assert.equal((await req("POST", "/api/scan", {})).status, 400);
 });
 
 test("registry: index and every listed file are served", async () => {
